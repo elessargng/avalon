@@ -1,4 +1,4 @@
-import type { RoleId } from './Role.js';
+import { roleById, type RoleId } from './Role.js';
 import type { Side } from './Side.js';
 import type { Teams } from './Teams.js';
 
@@ -35,6 +35,22 @@ export interface SightContext {
  */
 export type Sight = (viewer: RoleId, target: RoleId, context: SightContext) => string | null;
 
+/** Acciones de mesa en las que una carta pasa de mano o todos señalan a la vez: la app las sustituye. */
+export interface TableActions {
+  /**
+   * Desde cuántos jugadores se comprueba la lealtad de otro (los amuletos de Quest),
+   * o null si el juego no lo hace.
+   */
+  readonly loyaltyChecksFrom: number | null;
+  /** La lealtad que muestra cada personaje cuando la comprueban, aunque no sea la suya. */
+  readonly shownLoyalty: (role: RoleId) => Side;
+  /** Si al fallar las gestas se juega la Última Oportunidad del Bien. */
+  readonly lastChance: boolean;
+}
+
+/** Cada personaje muestra su lealtad verdadera. */
+export const trueLoyalty = (role: RoleId): Side => roleById(role).side;
+
 export interface GameDefinition {
   readonly id: GameId;
   readonly name: string;
@@ -45,6 +61,7 @@ export interface GameDefinition {
   /** Personaje → personaje que debe estar también en juego para que tenga sentido. */
   readonly roleRequirements: ReadonlyMap<RoleId, RoleId>;
   readonly sight: Sight;
+  readonly tableActions: TableActions;
 }
 
 export function playerCountsOf(game: GameDefinition): number[] {

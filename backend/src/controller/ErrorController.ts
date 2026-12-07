@@ -10,8 +10,10 @@ const STATUS_BY_ERROR_CODE: Readonly<Record<string, number>> = {
   ROOM_FULL: 409,
   DUPLICATE_PLAYER_NAME: 409,
   ROLES_NOT_ASSIGNED: 409,
+  ACTION_NOT_AVAILABLE: 409,
   INVALID_GAME_SETUP: 422,
   INVALID_PLAYER_NAME: 422,
+  INVALID_ACTION: 422,
 };
 
 /** Traduce rutas desconocidas y errores en respuestas HTTP coherentes. */

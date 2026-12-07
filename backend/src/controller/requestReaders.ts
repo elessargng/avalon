@@ -29,6 +29,18 @@ export function readNumber(body: unknown, name: string): number {
   return value;
 }
 
+/** Un texto opcional: null si el campo no viene. */
+export function readOptionalString(body: unknown, name: string): string | null {
+  return field(body, name) == null ? null : readString(body, name);
+}
+
+/** Una mano de la Última Oportunidad ({ accuserId, targetId }), o null para pasar. */
+export function readHand(body: unknown, name: string): { accuserId: string; targetId: string } | null {
+  const value = field(body, name);
+  if (value == null) return null;
+  return { accuserId: readString(value, 'accuserId'), targetId: readString(value, 'targetId') };
+}
+
 export function readStringList(body: unknown, name: string): string[] {
   const value = field(body, name) ?? [];
   if (!Array.isArray(value) || !value.every((item) => typeof item === 'string')) {

@@ -20,6 +20,11 @@ export function fakeApi(overrides: Partial<AvalonApi> = {}) {
     createRoom: vi.fn(),
     joinRoom: vi.fn(),
     revealRole: vi.fn(),
+    showLoyalty: vi.fn(),
+    startLastChance: vi.fn(),
+    accuse: vi.fn(),
+    lowerHand: vi.fn(),
+    redirectHand: vi.fn(),
     watchRoom: vi.fn((_roomId: string, handlers: RoomWatchHandlers) => {
       watchers.push(handlers);
       return () => watchers.splice(watchers.indexOf(handlers), 1);

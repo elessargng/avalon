@@ -2,6 +2,8 @@ import express, { type Express } from 'express';
 import { ErrorController } from './controller/ErrorController.js';
 import { GameCatalogController } from './controller/GameCatalogController.js';
 import { HealthController } from './controller/HealthController.js';
+import { LastChanceController } from './controller/LastChanceController.js';
+import { LoyaltyController } from './controller/LoyaltyController.js';
 import { RoomController } from './controller/RoomController.js';
 import { RoomEventsController } from './controller/RoomEventsController.js';
 import { GameCatalog } from './model/game/GameCatalog.js';
@@ -33,6 +35,8 @@ export function createApp({ ids, random }: AppOptions = defaultOptions): Express
     catalog: new GameCatalogController(new GameCatalog()),
     rooms: new RoomController(roomService),
     roomEvents: new RoomEventsController(roomService),
+    loyalty: new LoyaltyController(roomService),
+    lastChance: new LastChanceController(roomService),
     errors: new ErrorController(),
   });
   return app;

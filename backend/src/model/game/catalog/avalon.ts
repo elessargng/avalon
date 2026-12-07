@@ -1,4 +1,4 @@
-import type { GameDefinition, Lineup, Sight } from '../GameDefinition.js';
+import { trueLoyalty, type GameDefinition, type Lineup, type Sight } from '../GameDefinition.js';
 import { roleById } from '../Role.js';
 import { STANDARD_TEAMS } from './standardTeams.js';
 
@@ -37,4 +37,5 @@ export const AVALON: GameDefinition = {
     ['morgana', 'percival'],
   ]),
   sight,
+  tableActions: { loyaltyChecksFrom: null, shownLoyalty: trueLoyalty, lastChance: false },
 };

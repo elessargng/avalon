@@ -86,9 +86,13 @@ export const GAMES: readonly GameInfo[] = [
   },
 ];
 
+let revision = 0;
+
+/** Cada sala creada es más reciente que la anterior, como las que emite el servidor. */
 export function avalonRoom(overrides: Partial<RoomInfo> = {}): RoomInfo {
   return {
     id: 'sala-1',
+    revision: ++revision,
     game: { id: 'avalon', name: 'Avalon' },
     playerCount: 5,
     status: 'waiting-for-players',
@@ -102,8 +106,33 @@ export function avalonRoom(overrides: Partial<RoomInfo> = {}): RoomInfo {
     setAside: 0,
     players: [],
     firstLeader: null,
+    tableActions: { loyaltyChecks: false, lastChance: false },
+    loyaltyReveals: [],
+    lastChance: null,
     ...overrides,
   };
+}
+
+/** Quest con 6 jugadores y los roles ya repartidos. */
+export function questRoom(overrides: Partial<RoomInfo> = {}): RoomInfo {
+  return avalonRoom({
+    game: { id: 'quest', name: 'Quest' },
+    playerCount: 6,
+    status: 'roles-assigned',
+    teams: { good: 3, evil: 3 },
+    roles: [
+      { ...ROLES.cleric, count: 1 },
+      { ...ROLES.youth, count: 1 },
+      { ...ROLES.duke, count: 1 },
+      { ...ROLES.morganLeFay, count: 1 },
+      { ...ROLES.hunter, count: 1 },
+      { ...ROLES.minion, count: 1 },
+    ],
+    players: players('Ana', 'Bea', 'Carlos', 'Dani', 'Eva', 'Fede'),
+    firstLeader: { id: 'id-Carlos', name: 'Carlos' },
+    tableActions: { loyaltyChecks: true, lastChance: true },
+    ...overrides,
+  });
 }
 
 export const players = (...names: string[]) => names.map((name) => ({ id: `id-${name}`, name }));

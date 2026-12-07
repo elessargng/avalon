@@ -1,5 +1,6 @@
 import type { GameDefinition, Lineup, Sight } from '../GameDefinition.js';
 import { roleById, type RoleId } from '../Role.js';
+import type { Side } from '../Side.js';
 
 /*
  * Reglamento no oficial «Quest – Director's Cut». Se juega con las 11 cartas de la caja:
@@ -30,8 +31,9 @@ const LINEUPS: ReadonlyMap<number, Lineup> = new Map([
   [10, lineup(5, 5, ['duke', 'archduke'])],
 ]);
 
-/** El Alborotador miente cuando investigan su lealtad. */
-const appearsEvil = (role: RoleId) => role === 'troublemaker' || roleById(role).side === 'evil';
+/** El Alborotador miente cuando investigan su lealtad, sea el Clérigo o un amuleto. */
+const shownLoyalty = (role: RoleId): Side => (role === 'troublemaker' ? 'evil' : roleById(role).side);
+const appearsEvil = (role: RoleId) => shownLoyalty(role) === 'evil';
 
 const sight: Sight = (viewer, target, { playerCount, targetIsFirstLeader }) => {
   if (viewer === 'cleric' && targetIsFirstLeader) {
@@ -52,4 +54,6 @@ export const QUEST: GameDefinition = {
   baseRoles: { good: 'loyal-servant', evil: 'minion' },
   roleRequirements: new Map(),
   sight,
+  // La preparación reparte amuletos a partir de 6 jugadores: 1 con 6, 2 con 7 y 3 con 8 o más.
+  tableActions: { loyaltyChecksFrom: 6, shownLoyalty, lastChance: true },
 };

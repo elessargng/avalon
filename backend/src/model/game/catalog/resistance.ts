@@ -1,4 +1,4 @@
-import type { GameDefinition, Lineup } from '../GameDefinition.js';
+import { trueLoyalty, type GameDefinition, type Lineup } from '../GameDefinition.js';
 import { STANDARD_TEAMS } from './standardTeams.js';
 
 const lineup = (cards: Lineup['cards']): Lineup => ({
@@ -18,4 +18,5 @@ export const RESISTANCE: GameDefinition = {
   baseRoles: { good: 'resistance-member', evil: 'spy' },
   roleRequirements: new Map(),
   sight: (viewer, target) => (viewer === 'spy' && target === 'spy' ? 'Espía' : null),
+  tableActions: { loyaltyChecksFrom: null, shownLoyalty: trueLoyalty, lastChance: false },
 };

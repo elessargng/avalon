@@ -111,6 +111,73 @@ describe('API de salas', () => {
     expect((await request(app).post('/api/rooms/nope/players').send({ name: 'Bea' })).status).toBe(404);
   });
 
+  it('en Quest, los jugadores se muestran la lealtad y juegan la Última Oportunidad del Bien', async () => {
+    const app = newApp();
+    const created = await request(app).post('/api/rooms').send({ gameId: 'quest', playerCount: 6, specialRoles: ['youth'] });
+    const roomId = created.body.id as string;
+    expect(created.body.tableActions).toEqual({ loyaltyChecks: true, lastChance: true });
+
+    const seats: { player: { id: string }; token: string }[] = [];
+    for (const name of ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva', 'Fede']) {
+      seats.push((await request(app).post(`/api/rooms/${roomId}/players`).send({ name })).body);
+    }
+    const [ana, bea] = seats as [(typeof seats)[0], (typeof seats)[0]];
+    const auth = (seat: (typeof seats)[0]) => ({ Authorization: `Bearer ${seat.token}` });
+
+    const shown = await request(app)
+      .post(`/api/rooms/${roomId}/loyalty-reveals`)
+      .set(auth(ana))
+      .send({ toPlayerId: bea.player.id });
+    expect(shown.status).toBe(201);
+    expect(shown.body.loyaltyReveals).toEqual([{ from: { id: ana.player.id, name: 'Ana' }, to: { id: bea.player.id, name: 'Bea' } }]);
+    expect(JSON.stringify(shown.body)).not.toMatch(/"loyalty"/);
+    const beaRole = await request(app).get(`/api/rooms/${roomId}/role`).set(auth(bea));
+    expect(beaRole.body.loyaltiesShown).toEqual([{ name: 'Ana', loyalty: expect.stringMatching(/^(good|evil)$/) }]);
+
+    expect((await request(app).post(`/api/rooms/${roomId}/last-chance/accusations`).set(auth(ana)).send({ targetIds: [] })).status).toBe(409);
+    expect((await request(app).post(`/api/rooms/${roomId}/last-chance`).set(auth(ana))).status).toBe(201);
+    expect((await request(app).post(`/api/rooms/${roomId}/last-chance/accusations`).set(auth(ana)).send({})).status).toBe(422);
+    expect(
+      (await request(app).post(`/api/rooms/${roomId}/last-chance/accusations`).set(auth(ana)).send({ targetIds: 'x' })).status,
+    ).toBe(400);
+
+    let room = shown.body;
+    for (const [index, seat] of seats.entries()) {
+      const others = seats.filter((_, other) => other !== index).map((other) => other.player.id);
+      const response = await request(app)
+        .post(`/api/rooms/${roomId}/last-chance/accusations`)
+        .set(auth(seat))
+        .send({ targetIds: others.slice(0, 2) });
+      expect(response.status).toBe(200);
+      room = response.body;
+    }
+    expect(room.lastChance.phase).toBe('duke');
+    expect(room.lastChance.hands).toHaveLength(12);
+    expect(room.lastChance.minions).toHaveLength(3);
+
+    const roles = await Promise.all(
+      seats.map(async (seat) => (await request(app).get(`/api/rooms/${roomId}/role`).set(auth(seat))).body.role.id as string),
+    );
+    const duke = seats[roles.indexOf('duke')] as (typeof seats)[0];
+    expect((await request(app).post(`/api/rooms/${roomId}/last-chance/duke`).set(auth(ana === duke ? bea : ana)).send({})).status).toBe(409);
+    const finished = await request(app).post(`/api/rooms/${roomId}/last-chance/duke`).set(auth(duke)).send({ hand: null });
+    expect(finished.status).toBe(200);
+    expect(finished.body.lastChance).toMatchObject({ phase: 'finished', winner: expect.stringMatching(/^(good|evil)$/) });
+    expect(finished.body.lastChance.revealedRoles).toHaveLength(6);
+  });
+
+  it('las acciones de Quest no existen en La Resistencia', async () => {
+    const app = newApp();
+    const roomId = await createResistanceRoom(app);
+    const seats = [];
+    for (const name of ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva']) {
+      seats.push((await request(app).post(`/api/rooms/${roomId}/players`).send({ name })).body);
+    }
+    const response = await request(app).post(`/api/rooms/${roomId}/last-chance`).set('Authorization', `Bearer ${seats[0].token}`);
+    expect(response.status).toBe(409);
+    expect(response.body.error.message).toBe('Este juego no tiene Última Oportunidad del Bien.');
+  });
+
   it('emite el estado de la sala en directo por Server-Sent Events', async () => {
     const app = newApp();
     const roomId = await createResistanceRoom(app);

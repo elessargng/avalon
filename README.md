@@ -55,6 +55,11 @@ frontend/src/
 | `GET /api/rooms/:id/events`      | Server-Sent Events con cada cambio de la sala          |
 | `POST /api/rooms/:id/players`    | Un jugador da su nombre y queda listo `{ name }`       |
 | `GET /api/rooms/:id/role`        | Rol privado del jugador (`Authorization: Bearer <token>`) |
+| `POST /api/rooms/:id/loyalty-reveals` | El jugador muestra su lealtad a otro `{ toPlayerId }` (Bearer) |
+| `POST /api/rooms/:id/last-chance` | Empieza la Última Oportunidad del Bien de Quest (Bearer) |
+| `POST /api/rooms/:id/last-chance/accusations` | Señala a dos jugadores `{ targetIds }` (Bearer) |
+| `POST /api/rooms/:id/last-chance/duke` | El Duque baja una mano `{ hand: { accuserId, targetId } \| null }` (Bearer) |
+| `POST /api/rooms/:id/last-chance/archduke` | El Archiduque cambia una mano `{ hand, newTargetId }`; `hand: null` para pasar (Bearer) |
 
 ## Accesibilidad
 

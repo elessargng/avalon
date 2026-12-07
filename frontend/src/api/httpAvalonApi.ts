@@ -18,6 +18,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 const roomPath = (roomId: string) => `/api/rooms/${encodeURIComponent(roomId)}`;
 
+/** Acción de un jugador en su sala: la autoriza su token. */
+function act(roomId: string, path: string, token: string, body: object = {}): Promise<RoomInfo> {
+  return request<RoomInfo>(`${roomPath(roomId)}/${path}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+}
+
 export const httpAvalonApi: AvalonApi = {
   async listGames() {
     return (await request<{ games: GameInfo[] }>('/api/games')).games;
@@ -33,6 +42,26 @@ export const httpAvalonApi: AvalonApi = {
 
   revealRole(roomId, token) {
     return request<RoleReveal>(`${roomPath(roomId)}/role`, { headers: { Authorization: `Bearer ${token}` } });
+  },
+
+  showLoyalty(roomId, token, toPlayerId) {
+    return act(roomId, 'loyalty-reveals', token, { toPlayerId });
+  },
+
+  startLastChance(roomId, token) {
+    return act(roomId, 'last-chance', token);
+  },
+
+  accuse(roomId, token, targetIds) {
+    return act(roomId, 'last-chance/accusations', token, { targetIds });
+  },
+
+  lowerHand(roomId, token, hand) {
+    return act(roomId, 'last-chance/duke', token, { hand });
+  },
+
+  redirectHand(roomId, token, hand, newTargetId) {
+    return act(roomId, 'last-chance/archduke', token, { hand, newTargetId });
   },
 
   watchRoom(roomId, { onRoom, onNotFound, onError }) {

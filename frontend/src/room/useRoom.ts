@@ -15,8 +15,8 @@ export function useRoom(api: AvalonApi, roomId: string) {
   const applyRoom = useCallback((room: RoomInfo) => {
     setState((current) => {
       if (current.status !== 'ready') return { status: 'ready', room, previous: null };
-      // Las plazas solo crecen: un evento rezagado nunca debe deshacer un estado más reciente.
-      if (room.players.length < current.room.players.length) return current;
+      // Un evento rezagado nunca debe deshacer un estado más reciente.
+      if (room.revision <= current.room.revision) return current;
       return { status: 'ready', room, previous: current.room };
     });
   }, []);

@@ -12,6 +12,7 @@ const merlinReveal: RoleReveal = {
     { name: 'Dani', hint: 'Del bando del mal' },
     { name: 'Eva', hint: 'Del bando del mal' },
   ],
+  loyaltiesShown: [],
 };
 
 function openRoom(seats = memorySeats(), overrides = {}) {

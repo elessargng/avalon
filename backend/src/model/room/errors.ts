@@ -43,3 +43,13 @@ export class RolesNotAssignedError extends ApplicationError {
     super('Los roles se repartirán cuando todos los jugadores estén listos.');
   }
 }
+
+/** La acción existe, pero no en este juego o no en este momento de la partida. */
+export class ActionNotAvailableError extends ApplicationError {
+  readonly code = 'ACTION_NOT_AVAILABLE';
+}
+
+/** La acción está disponible, pero sus datos no son válidos (p. ej. señalarse a uno mismo). */
+export class InvalidActionError extends ApplicationError {
+  readonly code = 'INVALID_ACTION';
+}

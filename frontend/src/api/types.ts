@@ -50,8 +50,35 @@ export interface PlayerInfo {
   readonly name: string;
 }
 
+export type LastChancePhase = 'accusing' | 'duke' | 'archduke' | 'finished';
+
+/** Una mano de la Última Oportunidad del Bien: quién señala y a quién. */
+export interface HandInfo {
+  readonly accuser: PlayerInfo;
+  readonly target: PlayerInfo;
+  readonly loweredBy: 'evil' | 'duke' | null;
+  readonly redirectedFrom: PlayerInfo | null;
+}
+
+export interface HandRef {
+  readonly accuserId: string;
+  readonly targetId: string;
+}
+
+export interface LastChanceInfo {
+  readonly phase: LastChancePhase;
+  /** Quién ha señalado ya (no a quién). */
+  readonly accusers: readonly PlayerInfo[];
+  readonly hands: readonly HandInfo[];
+  readonly minions: readonly PlayerInfo[];
+  readonly winner: Side | null;
+  readonly revealedRoles: readonly { readonly player: PlayerInfo; readonly role: RoleInfo }[];
+}
+
 export interface RoomInfo {
   readonly id: string;
+  /** Crece con cada cambio de la sala. */
+  readonly revision: number;
   readonly game: { readonly id: string; readonly name: string };
   readonly playerCount: number;
   readonly status: RoomStatus;
@@ -60,6 +87,10 @@ export interface RoomInfo {
   readonly setAside: number;
   readonly players: readonly PlayerInfo[];
   readonly firstLeader: PlayerInfo | null;
+  /** Acciones de mesa que la app sustituye en esta partida. */
+  readonly tableActions: { readonly loyaltyChecks: boolean; readonly lastChance: boolean };
+  readonly loyaltyReveals: readonly { readonly from: PlayerInfo; readonly to: PlayerInfo }[];
+  readonly lastChance: LastChanceInfo | null;
 }
 
 export interface CreateRoomInput {
@@ -77,4 +108,6 @@ export interface JoinResult {
 export interface RoleReveal {
   readonly role: RoleInfo;
   readonly knownPlayers: readonly { readonly name: string; readonly hint: string }[];
+  /** Lealtades que otros jugadores te han mostrado. */
+  readonly loyaltiesShown: readonly { readonly name: string; readonly loyalty: Side }[];
 }

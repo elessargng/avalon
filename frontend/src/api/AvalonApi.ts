@@ -1,4 +1,4 @@
-import type { CreateRoomInput, GameInfo, JoinResult, RoleReveal, RoomInfo } from './types';
+import type { CreateRoomInput, GameInfo, HandRef, JoinResult, RoleReveal, RoomInfo } from './types';
 
 export interface RoomWatchHandlers {
   readonly onRoom: (room: RoomInfo) => void;
@@ -11,6 +11,14 @@ export interface AvalonApi {
   createRoom(input: CreateRoomInput): Promise<RoomInfo>;
   joinRoom(roomId: string, name: string): Promise<JoinResult>;
   revealRole(roomId: string, token: string): Promise<RoleReveal>;
+  /** Muestra tu lealtad a otro jugador, como al entregarle la carta de lealtad. */
+  showLoyalty(roomId: string, token: string, toPlayerId: string): Promise<RoomInfo>;
+  startLastChance(roomId: string, token: string): Promise<RoomInfo>;
+  accuse(roomId: string, token: string, targetIds: readonly string[]): Promise<RoomInfo>;
+  /** El Duque baja una mano; null para no bajar ninguna. */
+  lowerHand(roomId: string, token: string, hand: HandRef | null): Promise<RoomInfo>;
+  /** El Archiduque cambia a quién señala una mano; null para no cambiar ninguna. */
+  redirectHand(roomId: string, token: string, hand: HandRef | null, newTargetId: string | null): Promise<RoomInfo>;
   /** Sigue la sala en directo. Devuelve la función que deja de seguirla. */
   watchRoom(roomId: string, handlers: RoomWatchHandlers): () => void;
 }

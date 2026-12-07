@@ -1,39 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useFocusOnMount } from '../a11y/useFocusOnMount';
-import { userMessage } from '../api/AvalonApi';
-import type { RoleReveal } from '../api/types';
 import { SIDE_NAMES } from '../game/roleText';
-import { useServices } from '../services/ServicesContext';
-
-type RevealState =
-  | { readonly status: 'loading' }
-  | { readonly status: 'ready'; readonly reveal: RoleReveal }
-  | { readonly status: 'error'; readonly message: string };
+import type { RevealState } from './useRoleReveal';
 
 interface RoleCardProps {
-  readonly roomId: string;
-  readonly token: string;
+  readonly state: RevealState;
   readonly focusOnMount: boolean;
 }
 
 /** El rol queda oculto tras un botón: nadie de la mesa lo ve por accidente en la pantalla. */
-export function RoleCard({ roomId, token, focusOnMount }: RoleCardProps) {
-  const { api } = useServices();
+export function RoleCard({ state, focusOnMount }: RoleCardProps) {
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const [state, setState] = useState<RevealState>({ status: 'loading' });
   useFocusOnMount(toggle, focusOnMount);
-
-  useEffect(() => {
-    let active = true;
-    api
-      .revealRole(roomId, token)
-      .then((reveal) => active && setState({ status: 'ready', reveal }))
-      .catch((failure: unknown) => active && setState({ status: 'error', message: userMessage(failure) }));
-    return () => {
-      active = false;
-    };
-  }, [api, roomId, token]);
 
   const side = state.status === 'ready' ? state.reveal.role.side : null;
 
@@ -72,6 +51,18 @@ export function RoleCard({ roomId, token, focusOnMount }: RoleCardProps) {
                   </li>
                 ))}
               </ul>
+            )}
+            {state.reveal.loyaltiesShown.length > 0 && (
+              <>
+                <h3 className="role-card__subtitle">Lealtades que te han mostrado</h3>
+                <ul className="known-players">
+                  {state.reveal.loyaltiesShown.map((shown, index) => (
+                    <li key={`${shown.name}-${index}`}>
+                      <strong>{shown.name}</strong>: {SIDE_NAMES[shown.loyalty]}
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </>
         )}

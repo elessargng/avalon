@@ -4,6 +4,7 @@ import type { RandomSource } from '../shared/RandomSource.js';
 import { RoomNotFoundError } from './errors.js';
 import type { Player } from './Player.js';
 import { PlayerName } from './PlayerName.js';
+import type { HandRef } from './LastChance.js';
 import { Room, type RoleReveal } from './Room.js';
 import type { RoomEventBus, RoomListener } from './RoomEventBus.js';
 import type { RoomRepository } from './RoomRepository.js';
@@ -50,10 +51,40 @@ export class RoomService {
     return (await this.find(roomId)).revealFor(playerToken);
   }
 
+  /** Un amuleto investiga al jugador: este muestra su lealtad a otro. */
+  showLoyalty(roomId: string, playerToken: string, toPlayerId: string): Promise<Room> {
+    return this.update(roomId, (room) => room.showLoyalty(playerToken, toPlayerId));
+  }
+
+  startLastChance(roomId: string, playerToken: string): Promise<Room> {
+    return this.update(roomId, (room) => room.startLastChance(playerToken));
+  }
+
+  accuse(roomId: string, playerToken: string, targetIds: readonly string[]): Promise<Room> {
+    return this.update(roomId, (room) => room.accuse(playerToken, targetIds));
+  }
+
+  lowerHand(roomId: string, playerToken: string, hand: HandRef | null): Promise<Room> {
+    return this.update(roomId, (room) => room.lowerHand(playerToken, hand));
+  }
+
+  redirectHand(roomId: string, playerToken: string, hand: HandRef | null, newTargetId: string | null): Promise<Room> {
+    return this.update(roomId, (room) => room.redirectHand(playerToken, hand, newTargetId));
+  }
+
   /** Comprueba que la sala existe y la sigue en directo. */
   async watch(roomId: string, listener: RoomListener): Promise<() => void> {
     const room = await this.find(roomId);
     listener(room);
     return this.events.subscribe(room.id, listener);
+  }
+
+  /** Aplica un cambio a la sala, lo guarda y avisa a quien la sigue. */
+  private async update(roomId: string, change: (room: Room) => void): Promise<Room> {
+    const room = await this.find(roomId);
+    change(room);
+    await this.rooms.save(room);
+    this.events.publish(room);
+    return room;
   }
 }

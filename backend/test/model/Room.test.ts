@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { GameSetup } from '../../src/model/game/GameSetup.js';
 import {
+  ActionNotAvailableError,
   DuplicatePlayerNameError,
+  InvalidActionError,
   InvalidPlayerNameError,
   NotAPlayerError,
   RolesNotAssignedError,
@@ -92,6 +94,85 @@ describe('Room', () => {
     const room = avalonRoom();
     fill(room, ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva']);
     expect(() => room.revealFor('token-falso')).toThrow(NotAPlayerError);
+  });
+});
+
+function questRoom(playerCount: number): Room {
+  const room = new Room('sala', GameSetup.create({ gameId: 'quest', playerCount, specialRoles: ['troublemaker'] }));
+  ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva', 'Fede', 'Gema'].slice(0, playerCount).forEach((name) => room.seat(player(name), reverseShuffle));
+  return room;
+}
+
+describe('Acciones de mesa', () => {
+  it('un jugador muestra su lealtad a otro y solo el receptor la conoce', () => {
+    // Reparto invertido con 6: Esbirro, Cazadora, Morgana, Clérigo, Duque, Alborotador.
+    const room = questRoom(6);
+    room.showLoyalty('token-Ana', 'id-Dani');
+
+    expect(room.loyaltyRevealLog.map(({ from, to }) => [from.name.value, to.name.value])).toEqual([['Ana', 'Dani']]);
+    expect(room.revealFor('token-Dani').loyaltiesShown).toEqual([
+      { player: expect.objectContaining({ id: 'id-Ana' }), loyalty: 'evil' },
+    ]);
+    expect(room.revealFor('token-Bea').loyaltiesShown).toEqual([]);
+  });
+
+  it('el Alborotador muestra la lealtad del mal', () => {
+    const room = questRoom(6);
+    room.showLoyalty('token-Fede', 'id-Eva');
+    expect(room.revealFor('token-Eva').loyaltiesShown[0]?.loyalty).toBe('evil');
+  });
+
+  it('solo hay comprobaciones de lealtad cuando el juego reparte amuletos', () => {
+    expect(questRoom(6).hasLoyaltyChecks).toBe(true);
+    const quest5 = new Room('sala', GameSetup.create({ gameId: 'quest', playerCount: 5, specialRoles: [] }));
+    ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva'].forEach((name) => quest5.seat(player(name), noShuffle));
+    expect(quest5.hasLoyaltyChecks).toBe(false);
+    expect(() => quest5.showLoyalty('token-Ana', 'id-Bea')).toThrow(ActionNotAvailableError);
+
+    const avalon = avalonRoom();
+    fill(avalon, ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva']);
+    expect(() => avalon.showLoyalty('token-Ana', 'id-Bea')).toThrow(ActionNotAvailableError);
+  });
+
+  it('no se muestra la lealtad a uno mismo ni a quien no está', () => {
+    const room = questRoom(6);
+    expect(() => room.showLoyalty('token-Ana', 'id-Ana')).toThrow(InvalidActionError);
+    expect(() => room.showLoyalty('token-Ana', 'id-Nadie')).toThrow(InvalidActionError);
+    expect(() => room.showLoyalty('token-falso', 'id-Bea')).toThrow(NotAPlayerError);
+  });
+
+  it('la Última Oportunidad del Bien solo existe en Quest, empieza una vez y se juega con los roles repartidos', () => {
+    const room = questRoom(6);
+    room.startLastChance('token-Ana');
+    expect(room.lastChance?.phase).toBe('accusing');
+    expect(() => room.startLastChance('token-Bea')).toThrow(ActionNotAvailableError);
+
+    const avalon = avalonRoom();
+    fill(avalon, ['Ana', 'Bea', 'Carlos', 'Dani', 'Eva']);
+    expect(() => avalon.startLastChance('token-Ana')).toThrow(ActionNotAvailableError);
+
+    const waiting = avalonRoom();
+    fill(waiting, ['Ana']);
+    expect(() => waiting.startLastChance('token-Ana')).toThrow(RolesNotAssignedError);
+  });
+
+  it('juega la Última Oportunidad completa: el Duque corrige una mano', () => {
+    const room = questRoom(6);
+    room.startLastChance('token-Ana');
+    const accusations: Record<string, string[]> = {
+      Ana: ['id-Bea', 'id-Carlos'],
+      Bea: ['id-Ana', 'id-Carlos'],
+      Carlos: ['id-Ana', 'id-Bea'],
+      Dani: ['id-Ana', 'id-Bea'],
+      Eva: ['id-Carlos', 'id-Fede'],
+      Fede: ['id-Ana', 'id-Bea'],
+    };
+    Object.entries(accusations).forEach(([name, targets]) => room.accuse(`token-${name}`, targets));
+    // Esbirros: Ana, Bea y Carlos. Eva, el Duque, señaló por error a Fede y baja esa mano.
+    expect(room.lastChance?.phase).toBe('duke');
+    expect(room.lastChance?.minions.map((p) => p.name.value)).toEqual(['Ana', 'Bea', 'Carlos']);
+    room.lowerHand('token-Eva', { accuserId: 'id-Eva', targetId: 'id-Fede' });
+    expect(room.lastChance?.winner).toBe('good');
   });
 });
 

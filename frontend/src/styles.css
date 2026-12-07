@@ -606,3 +606,128 @@ body {
     border-color: Highlight;
   }
 }
+
+/* ---------- Acciones de mesa ---------- */
+
+.panel__subtitle {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.plain-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.form-error--spaced {
+  margin-top: 0.75rem;
+}
+
+.status-line {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.fieldset {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.option-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .option-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-raised-2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.option:hover {
+  border-color: var(--border-strong);
+}
+
+.option:has(.option__input:checked) {
+  border-color: var(--gold);
+  background: rgb(232 194 106 / 0.08);
+}
+
+.option:has(.option__input:focus-visible) {
+  outline: 3px solid var(--gold-strong);
+  outline-offset: 2px;
+}
+
+.option__input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.confirm__question {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.hands {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hands__item {
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-raised-2);
+  border-left: 4px solid var(--good);
+  border-radius: var(--radius-sm);
+}
+
+.result {
+  margin: 1.5rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+
+.result--good {
+  color: var(--good);
+}
+
+.result--evil {
+  color: var(--evil);
+}
+
+@media (forced-colors: active) {
+  .option {
+    border: 2px solid ButtonText;
+  }
+
+  .option:has(.option__input:checked) {
+    border-color: Highlight;
+  }
+}

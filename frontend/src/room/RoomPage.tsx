@@ -8,10 +8,13 @@ import type { Seat } from '../services/SeatStorage';
 import { useServices } from '../services/ServicesContext';
 import { JoinPanel } from './JoinPanel';
 import { PlayerList } from './PlayerList';
+import { LastChancePanel } from './last-chance/LastChancePanel';
+import { LoyaltyPanel } from './LoyaltyPanel';
 import { RoleCard } from './RoleCard';
 import { describeRoomChange } from './roomAnnouncements';
 import { RoomSetupSummary } from './RoomSetupSummary';
 import { ShareLink } from './ShareLink';
+import { useRoleReveal } from './useRoleReveal';
 import { useRoom, type RoomState } from './useRoom';
 import { WaitingPanel } from './WaitingPanel';
 
@@ -75,6 +78,7 @@ export function RoomPage() {
           rolesJustAssigned={state.previous?.status === 'waiting-for-players'}
           justJoined={justJoined}
           onJoined={handleJoined}
+          onRoomChange={applyRoom}
         />
       )}
     </>
@@ -87,9 +91,10 @@ interface RoomContentProps {
   readonly rolesJustAssigned: boolean;
   readonly justJoined: boolean;
   readonly onJoined: (result: JoinResult) => void;
+  readonly onRoomChange: (room: RoomInfo) => void;
 }
 
-function RoomContent({ room, seat, rolesJustAssigned, justJoined, onJoined }: RoomContentProps) {
+function RoomContent({ room, seat, rolesJustAssigned, justJoined, onJoined, onRoomChange }: RoomContentProps) {
   const mySeat = seat && room.players.some((player) => player.id === seat.playerId) ? seat : null;
   const waiting = room.status === 'waiting-for-players';
   const missing = room.playerCount - room.players.length;
@@ -103,7 +108,9 @@ function RoomContent({ room, seat, rolesJustAssigned, justJoined, onJoined }: Ro
 
       {waiting && !mySeat && <JoinPanel roomId={room.id} onJoined={onJoined} />}
       {waiting && mySeat && <WaitingPanel playerName={mySeat.name} missing={missing} focusOnMount={justJoined} />}
-      {!waiting && mySeat && <RoleCard roomId={room.id} token={mySeat.token} focusOnMount={rolesJustAssigned} />}
+      {!waiting && mySeat && (
+        <SeatedPlayer room={room} seat={mySeat} rolesJustAssigned={rolesJustAssigned} onRoomChange={onRoomChange} />
+      )}
       {!waiting && !mySeat && (
         <p className="panel">La partida ya ha empezado y los roles están repartidos entre los jugadores de la sala.</p>
       )}
@@ -112,5 +119,31 @@ function RoomContent({ room, seat, rolesJustAssigned, justJoined, onJoined }: Ro
       <PlayerList room={room} myPlayerId={mySeat?.playerId ?? null} />
       <RoomSetupSummary room={room} />
     </div>
+  );
+}
+
+interface SeatedPlayerProps {
+  readonly room: RoomInfo;
+  readonly seat: Seat;
+  readonly rolesJustAssigned: boolean;
+  readonly onRoomChange: (room: RoomInfo) => void;
+}
+
+/** Lo que ve un jugador sentado con los roles ya repartidos: su rol y las acciones de mesa. */
+function SeatedPlayer({ room, seat, rolesJustAssigned, onRoomChange }: SeatedPlayerProps) {
+  const { api } = useServices();
+  // Cada lealtad que me muestran cambia lo que sé: hay que volver a pedirlo.
+  const loyaltiesToMe = room.loyaltyReveals.filter(({ to }) => to.id === seat.playerId).length;
+  const reveal = useRoleReveal(api, room.id, seat.token, loyaltiesToMe);
+  const myRoleId = reveal.status === 'ready' ? reveal.reveal.role.id : null;
+
+  return (
+    <>
+      <RoleCard state={reveal} focusOnMount={rolesJustAssigned} />
+      {room.tableActions.loyaltyChecks && <LoyaltyPanel room={room} seat={seat} onRoomChange={onRoomChange} />}
+      {room.tableActions.lastChance && (
+        <LastChancePanel room={room} seat={seat} myRoleId={myRoleId} onRoomChange={onRoomChange} />
+      )}
+    </>
   );
 }
