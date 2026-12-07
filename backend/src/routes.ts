@@ -4,6 +4,7 @@ import type { GameCatalogController } from './controller/GameCatalogController.j
 import type { HealthController } from './controller/HealthController.js';
 import type { LastChanceController } from './controller/LastChanceController.js';
 import type { LoyaltyController } from './controller/LoyaltyController.js';
+import type { NarrationController } from './controller/NarrationController.js';
 import type { RoomController } from './controller/RoomController.js';
 import type { RoomEventsController } from './controller/RoomEventsController.js';
 
@@ -14,12 +15,14 @@ export interface Controllers {
   readonly roomEvents: RoomEventsController;
   readonly loyalty: LoyaltyController;
   readonly lastChance: LastChanceController;
+  readonly narration: NarrationController;
   readonly errors: ErrorController;
 }
 
 export function registerRoutes(app: Express, controllers: Controllers): void {
   app.get('/api/health', controllers.health.show);
   app.get('/api/games', controllers.catalog.index);
+  app.get('/api/narration', controllers.narration.show);
   app.post('/api/rooms', controllers.rooms.create);
   app.get('/api/rooms/:roomId', controllers.rooms.show);
   app.post('/api/rooms/:roomId/players', controllers.rooms.join);

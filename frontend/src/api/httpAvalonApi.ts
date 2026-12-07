@@ -1,5 +1,5 @@
 import { ApiError, type AvalonApi } from './AvalonApi';
-import type { GameInfo, JoinResult, RoleReveal, RoomInfo } from './types';
+import type { GameInfo, JoinResult, NarrationInfo, RoleReveal, RoomInfo } from './types';
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response;
@@ -34,6 +34,11 @@ export const httpAvalonApi: AvalonApi = {
 
   createRoom(input) {
     return request<RoomInfo>('/api/rooms', { method: 'POST', body: JSON.stringify(input) });
+  },
+
+  getNarration({ gameId, playerCount, specialRoles }) {
+    const query = new URLSearchParams({ gameId, playerCount: String(playerCount), specialRoles: specialRoles.join(',') });
+    return request<NarrationInfo>(`/api/narration?${query}`);
   },
 
   joinRoom(roomId, name) {

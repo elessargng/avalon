@@ -1,6 +1,7 @@
 import type { GameDefinition, Lineup, Sight } from '../GameDefinition.js';
 import { roleById, type RoleId } from '../Role.js';
 import type { Side } from '../Side.js';
+import { line, type NarrationScript } from '../../narration/NarrationScript.js';
 
 /*
  * Reglamento no oficial «Quest – Director's Cut». Se juega con las 11 cartas de la caja:
@@ -45,6 +46,27 @@ const sight: Sight = (viewer, target, { playerCount, targetIsFirstLeader }) => {
   return 'Esbirro de Mordred';
 };
 
+/**
+ * Guion de la fase de revelación del Director's Cut. Con 4 o 5 jugadores, la Cazadora Tuerta
+ * se da a conocer a los esbirros. Con el Alborotador en juego, el primer líder que lo sea
+ * también levanta el pulgar, porque ante el Clérigo debe mentir.
+ */
+const narration: NarrationScript = ({ roles, playerCount }) => {
+  const hunterIsKnown = playerCount <= 5;
+  return [
+    line('todos-cerrad-ojos'),
+    ...(hunterIsKnown ? [line('cazadora-pulgar')] : []),
+    line('esbirros-abrid-ojos-sin-cazadora', 'long'),
+    line('esbirros-cerrad-ojos'),
+    ...(hunterIsKnown ? [line('cazadora-baja-pulgar')] : []),
+    line(roles.has('troublemaker') ? 'lider-pulgar-si-mal-o-alborotador' : 'lider-pulgar-si-mal'),
+    line('clerigo-abre-ojos', 'long'),
+    line('clerigo-cierra-ojos'),
+    line('lider-baja-pulgar'),
+    line('todos-abrid-ojos'),
+  ];
+};
+
 export const QUEST: GameDefinition = {
   id: 'quest',
   name: 'Quest',
@@ -56,4 +78,5 @@ export const QUEST: GameDefinition = {
   sight,
   // La preparación reparte amuletos a partir de 6 jugadores: 1 con 6, 2 con 7 y 3 con 8 o más.
   tableActions: { loyaltyChecksFrom: 6, shownLoyalty, lastChance: true },
+  narration,
 };

@@ -1,3 +1,4 @@
+import type { NarrationScript } from '../narration/NarrationScript.js';
 import { roleById, type RoleId } from './Role.js';
 import type { Side } from './Side.js';
 import type { Teams } from './Teams.js';
@@ -62,6 +63,8 @@ export interface GameDefinition {
   readonly roleRequirements: ReadonlyMap<RoleId, RoleId>;
   readonly sight: Sight;
   readonly tableActions: TableActions;
+  /** Guion de la narración de la fase de ojos cerrados. */
+  readonly narration: NarrationScript;
 }
 
 export function playerCountsOf(game: GameDefinition): number[] {

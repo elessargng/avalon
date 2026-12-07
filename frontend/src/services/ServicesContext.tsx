@@ -1,10 +1,12 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import type { AvalonApi } from '../api/AvalonApi';
+import type { NarrationPlayer } from '../narration/NarrationPlayer';
 import type { SeatStorage } from './SeatStorage';
 
 export interface Services {
   readonly api: AvalonApi;
   readonly seats: SeatStorage;
+  readonly narrator: NarrationPlayer;
 }
 
 const ServicesContext = createContext<Services | null>(null);

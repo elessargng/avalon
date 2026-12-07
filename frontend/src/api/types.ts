@@ -111,3 +111,16 @@ export interface RoleReveal {
   /** Lealtades que otros jugadores te han mostrado. */
   readonly loyaltiesShown: readonly { readonly name: string; readonly loyalty: Side }[];
 }
+
+/** Narración de la fase de ojos cerrados: frases en orden, cada una con sus variantes. */
+export interface NarrationInfo {
+  readonly game: { readonly id: string; readonly name: string };
+  readonly steps: readonly NarrationStepInfo[];
+}
+
+export interface NarrationStepInfo {
+  readonly phraseId: string;
+  /** `file` es el nombre del audio sin extensión. */
+  readonly variants: readonly { readonly file: string; readonly text: string }[];
+  readonly pauseAfterMs: number;
+}

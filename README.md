@@ -50,6 +50,7 @@ frontend/src/
 | Método y ruta                    | Qué hace                                               |
 | -------------------------------- | ------------------------------------------------------ |
 | `GET /api/games`                 | Juegos disponibles con sus bandos y personajes         |
+| `GET /api/narration?gameId&playerCount&specialRoles` | Guion de la narración de ojos cerrados, con las variantes de cada frase |
 | `POST /api/rooms`                | Crea una sala `{ gameId, playerCount, specialRoles }`  |
 | `GET /api/rooms/:id`             | Estado público de la sala                              |
 | `GET /api/rooms/:id/events`      | Server-Sent Events con cada cambio de la sala          |
@@ -69,3 +70,10 @@ Es la prioridad absoluta del proyecto. Todo debe poder manejarse rápido y bien 
 - Los cambios de estado se anuncian con regiones vivas (`role="status"`), sin robar el foco.
 - Foco siempre visible y soporte de `prefers-reduced-motion` y `forced-colors`.
 - `eslint-plugin-jsx-a11y` (strict) en el lint y `axe-core` en los tests: una violación hace fallar la build.
+
+## Narración
+
+Las frases están en [`narracion/frases.json`](narracion/frases.json). Cada variante se convierte en un audio
+`frontend/public/narracion/<id>-<n>.mp3`, donde `<n>` es la posición de la variante en su lista, empezando por 1
+(por ejemplo `merlin-abre-ojos-2.mp3`). El botón «Narración» de la página de inicio compone el guion según la
+configuración elegida y reproduce, frase a frase, una variante al azar.

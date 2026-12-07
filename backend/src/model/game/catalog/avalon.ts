@@ -1,5 +1,6 @@
 import { trueLoyalty, type GameDefinition, type Lineup, type Sight } from '../GameDefinition.js';
 import { roleById } from '../Role.js';
+import { line, type NarrationScript, type ScriptLine } from '../../narration/NarrationScript.js';
 import { STANDARD_TEAMS } from './standardTeams.js';
 
 const lineup = (cards: Lineup['cards']): Lineup => ({
@@ -25,6 +26,35 @@ const sight: Sight = (viewer, target) => {
   }
 };
 
+/** El guion clásico de Avalon: los esbirros se reconocen, Merlín los ve y Percival ve a Merlín (y a Morgana). */
+const narration: NarrationScript = ({ roles }) => {
+  const merlin: ScriptLine[] = roles.has('merlin')
+    ? [
+        line(roles.has('mordred') ? 'esbirros-pulgar-para-merlin-sin-mordred' : 'esbirros-pulgar-para-merlin'),
+        line('merlin-abre-ojos', 'long'),
+        line('merlin-cierra-ojos'),
+        line('esbirros-bajad-pulgar'),
+      ]
+    : [];
+  const morgana = roles.has('morgana');
+  const percival: ScriptLine[] = roles.has('percival')
+    ? [
+        line(morgana ? 'merlin-morgana-pulgar-para-percival' : 'merlin-pulgar-para-percival'),
+        line(morgana ? 'percival-abre-ojos-merlin-morgana' : 'percival-abre-ojos-merlin', 'long'),
+        line('percival-cierra-ojos'),
+        line(morgana ? 'merlin-morgana-bajad-pulgar' : 'merlin-baja-pulgar'),
+      ]
+    : [];
+  return [
+    line('todos-cerrad-ojos'),
+    line(roles.has('oberon') ? 'esbirros-abrid-ojos-sin-oberon' : 'esbirros-abrid-ojos', 'long'),
+    line('esbirros-cerrad-ojos'),
+    ...merlin,
+    ...percival,
+    line('todos-abrid-ojos'),
+  ];
+};
+
 export const AVALON: GameDefinition = {
   id: 'avalon',
   name: 'Avalon',
@@ -38,4 +68,5 @@ export const AVALON: GameDefinition = {
   ]),
   sight,
   tableActions: { loyaltyChecksFrom: null, shownLoyalty: trueLoyalty, lastChance: false },
+  narration,
 };

@@ -49,6 +49,22 @@ export function readStringList(body: unknown, name: string): string[] {
   return value;
 }
 
+/** Número entero de la URL, como `?playerCount=5`. */
+export function readIntegerParam(query: unknown, name: string): number {
+  const value = Number(readString(query, name));
+  if (!Number.isInteger(value)) throw new BadRequestError(`El parámetro «${name}» debe ser un número entero.`);
+  return value;
+}
+
+/** Lista separada por comas en la URL, como `?specialRoles=merlin,assassin`; vacía si no viene. */
+export function readListParam(query: unknown, name: string): string[] {
+  if (field(query, name) == null) return [];
+  return readString(query, name)
+    .split(',')
+    .map((item) => item.trim())
+    .filter((item) => item !== '');
+}
+
 export function readBearerToken(request: Request): string {
   const [scheme, token] = (request.get('authorization') ?? '').split(' ');
   if (scheme !== 'Bearer' || !token) throw new MissingCredentialsError();

@@ -4,6 +4,7 @@ import { userMessage } from '../api/AvalonApi';
 import type { GameInfo, Side } from '../api/types';
 import { formatRoleCounts, playersText, SIDE_NAMES } from '../game/roleText';
 import { useServices } from '../services/ServicesContext';
+import { NarrationControl } from '../narration/NarrationControl';
 import { ChoiceCard } from '../ui/ChoiceCard';
 import {
   adaptToLineup,
@@ -231,6 +232,8 @@ export function GameSetupForm({ games }: { games: readonly GameInfo[] }) {
       <button type="submit" className="button button--large" aria-disabled={submitting}>
         {submitting ? 'Creando partida…' : 'Crear partida'}
       </button>
+
+      <NarrationControl input={{ gameId: game.id, playerCount, specialRoles: chosen }} />
     </form>
   );
 }

@@ -1,4 +1,4 @@
-import type { CreateRoomInput, GameInfo, HandRef, JoinResult, RoleReveal, RoomInfo } from './types';
+import type { CreateRoomInput, GameInfo, HandRef, JoinResult, NarrationInfo, RoleReveal, RoomInfo } from './types';
 
 export interface RoomWatchHandlers {
   readonly onRoom: (room: RoomInfo) => void;
@@ -9,6 +9,8 @@ export interface RoomWatchHandlers {
 export interface AvalonApi {
   listGames(): Promise<readonly GameInfo[]>;
   createRoom(input: CreateRoomInput): Promise<RoomInfo>;
+  /** La narración de la fase de ojos cerrados para una configuración, sin crear sala. */
+  getNarration(input: CreateRoomInput): Promise<NarrationInfo>;
   joinRoom(roomId: string, name: string): Promise<JoinResult>;
   revealRole(roomId: string, token: string): Promise<RoleReveal>;
   /** Muestra tu lealtad a otro jugador, como al entregarle la carta de lealtad. */

@@ -1,4 +1,5 @@
 import { trueLoyalty, type GameDefinition, type Lineup } from '../GameDefinition.js';
+import { line } from '../../narration/NarrationScript.js';
 import { STANDARD_TEAMS } from './standardTeams.js';
 
 const lineup = (cards: Lineup['cards']): Lineup => ({
@@ -19,4 +20,10 @@ export const RESISTANCE: GameDefinition = {
   roleRequirements: new Map(),
   sight: (viewer, target) => (viewer === 'spy' && target === 'spy' ? 'Espía' : null),
   tableActions: { loyaltyChecksFrom: null, shownLoyalty: trueLoyalty, lastChance: false },
+  narration: () => [
+    line('todos-cerrad-ojos'),
+    line('espias-abrid-ojos', 'long'),
+    line('espias-cerrad-ojos'),
+    line('todos-abrid-ojos'),
+  ],
 };
