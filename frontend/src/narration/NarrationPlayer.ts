@@ -2,7 +2,7 @@
 export interface NarrationPlayer {
   /** Se llama dentro del clic: los móviles solo dejan sonar el audio que empieza el usuario. */
   unlock(): void;
-  /** Resuelve al terminar el audio; falla si no se puede reproducir o si se cancela. */
+  /** Resuelve al terminar el audio (ruta dentro de public/narracion); falla si no se puede o si se cancela. */
   play(file: string, signal: AbortSignal): Promise<void>;
   /** Espera en silencio; falla si se cancela. */
   wait(ms: number, signal: AbortSignal): Promise<void>;

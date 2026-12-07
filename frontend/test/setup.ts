@@ -7,4 +7,7 @@ import { afterEach, expect } from 'vitest';
 // `npm -w` (unidad en minúscula) acaba cargando una segunda instancia.
 expect.extend(matchers);
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});

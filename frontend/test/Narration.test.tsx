@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { NarrationInfo } from '../src/api/types';
@@ -7,6 +7,7 @@ import { fakeApi, fakeNarrator, renderApp } from './support/renderApp';
 
 const narration: NarrationInfo = {
   game: { id: 'resistance', name: 'La Resistencia' },
+  language: 'es-ES',
   steps: [
     { phraseId: 'todos-cerrad-ojos', variants: [{ file: 'todos-cerrad-ojos-1', text: 'Todos, cerrad los ojos.' }], pauseAfterMs: 2000 },
     { phraseId: 'todos-abrid-ojos', variants: [{ file: 'todos-abrid-ojos-2', text: 'Todos, abrid los ojos.' }], pauseAfterMs: 2000 },
@@ -31,12 +32,28 @@ describe('Narración', () => {
     await user.click(start);
 
     expect(narrator.unlock).toHaveBeenCalled();
-    expect(api.getNarration).toHaveBeenCalledWith({ gameId: 'resistance', playerCount: 5, specialRoles: [] });
+    expect(api.getNarration).toHaveBeenCalledWith({ gameId: 'resistance', playerCount: 5, specialRoles: [] }, 'es-ES');
     expect(await screen.findByText('Narración terminada.')).toBeInTheDocument();
-    expect(vi.mocked(narrator.play).mock.calls.map(([file]) => file)).toEqual(['todos-cerrad-ojos-1', 'todos-abrid-ojos-2']);
+    expect(vi.mocked(narrator.play).mock.calls.map(([file]) => file)).toEqual([
+      'es-ES/todos-cerrad-ojos-1',
+      'es-ES/todos-abrid-ojos-2',
+    ]);
     expect(narrator.wait).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Narración' })).toHaveFocus();
     expect(api.createRoom).not.toHaveBeenCalled();
+  });
+
+  it('narra en el idioma elegido y lo recuerda', async () => {
+    const user = userEvent.setup();
+    const { api } = openHome();
+
+    const languages = await screen.findByRole('group', { name: 'Idioma de la narración' });
+    expect(within(languages).getByRole('radio', { name: 'Español de España' })).toBeChecked();
+    await user.click(within(languages).getByRole('radio', { name: 'Español latinoamericano' }));
+    await user.click(screen.getByRole('button', { name: 'Narración' }));
+
+    expect(api.getNarration).toHaveBeenCalledWith(expect.anything(), 'es-419');
+    expect(localStorage.getItem('avalon:idioma-narracion')).toBe('es-419');
   });
 
   it('muestra la frase que suena y se puede detener', async () => {
@@ -64,7 +81,7 @@ describe('Narración', () => {
     await user.click(await screen.findByRole('button', { name: 'Narración' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'No se pudo reproducir el audio /narracion/todos-cerrad-ojos-1.mp3. Comprueba que los audios de la narración están generados.',
+      'No se pudo reproducir el audio /narracion/es-ES/todos-cerrad-ojos-1.mp3. Comprueba que los audios de la narración están generados.',
     );
     expect(screen.getByRole('button', { name: 'Narración' })).toHaveFocus();
   });

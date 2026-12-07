@@ -31,25 +31,26 @@ export function useNarration() {
   useEffect(() => () => running.current?.abort(), []);
 
   /** Debe llamarse desde el clic del usuario, para que el móvil permita el audio. */
-  function start(input: CreateRoomInput) {
+  function start(input: CreateRoomInput, language: string) {
     narrator.unlock();
     running.current?.abort();
     const controller = new AbortController();
     running.current = controller;
     setState({ status: 'loading' });
-    void play(input, controller.signal);
+    void play(input, language, controller.signal);
   }
 
-  async function play(input: CreateRoomInput, signal: AbortSignal) {
+  async function play(input: CreateRoomInput, language: string, signal: AbortSignal) {
     let current = '';
     try {
-      const { steps } = await api.getNarration(input);
+      const narration = await api.getNarration(input, language);
+      const { steps } = narration;
       for (const [index, step] of steps.entries()) {
         const variant = pickVariant(step);
         if (!variant || signal.aborted) return;
-        current = variant.file;
+        current = `${narration.language}/${variant.file}`;
         setState({ status: 'playing', step: index + 1, total: steps.length, text: variant.text });
-        await narrator.play(variant.file, signal);
+        await narrator.play(current, signal);
         if (index < steps.length - 1) await narrator.wait(step.pauseAfterMs, signal);
       }
       setState({ status: 'finished' });

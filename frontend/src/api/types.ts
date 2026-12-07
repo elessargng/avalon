@@ -115,6 +115,8 @@ export interface RoleReveal {
 /** Narración de la fase de ojos cerrados: frases en orden, cada una con sus variantes. */
 export interface NarrationInfo {
   readonly game: { readonly id: string; readonly name: string };
+  /** Los audios están en la carpeta de este idioma. */
+  readonly language: string;
   readonly steps: readonly NarrationStepInfo[];
 }
 

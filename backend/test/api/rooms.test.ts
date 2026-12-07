@@ -182,6 +182,7 @@ describe('API de salas', () => {
     const response = await request(newApp()).get('/api/narration?gameId=avalon&playerCount=5&specialRoles=merlin,assassin');
     expect(response.status).toBe(200);
     expect(response.body.game).toEqual({ id: 'avalon', name: 'Avalon' });
+    expect(response.body.language).toBe('es-ES');
     expect(response.body.steps[0]).toMatchObject({
       phraseId: 'todos-cerrad-ojos',
       variants: expect.arrayContaining([{ file: 'todos-cerrad-ojos-1', text: expect.any(String) }]),
@@ -189,6 +190,8 @@ describe('API de salas', () => {
     });
     expect(response.body.steps.map((step: { phraseId: string }) => step.phraseId)).toContain('merlin-abre-ojos');
 
+    expect((await request(newApp()).get('/api/narration?gameId=avalon&playerCount=5&language=es-419')).body.language).toBe('es-419');
+    expect((await request(newApp()).get('/api/narration?gameId=avalon&playerCount=5&language=en')).status).toBe(422);
     expect((await request(newApp()).get('/api/narration?gameId=avalon&playerCount=cinco')).status).toBe(400);
     expect((await request(newApp()).get('/api/narration?gameId=avalon&playerCount=5&specialRoles=percival')).status).toBe(422);
   });

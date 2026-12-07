@@ -50,7 +50,7 @@ frontend/src/
 | Método y ruta                    | Qué hace                                               |
 | -------------------------------- | ------------------------------------------------------ |
 | `GET /api/games`                 | Juegos disponibles con sus bandos y personajes         |
-| `GET /api/narration?gameId&playerCount&specialRoles` | Guion de la narración de ojos cerrados, con las variantes de cada frase |
+| `GET /api/narration?gameId&playerCount&specialRoles&language` | Guion de la narración de ojos cerrados, con las variantes de cada frase |
 | `POST /api/rooms`                | Crea una sala `{ gameId, playerCount, specialRoles }`  |
 | `GET /api/rooms/:id`             | Estado público de la sala                              |
 | `GET /api/rooms/:id/events`      | Server-Sent Events con cada cambio de la sala          |
@@ -73,7 +73,10 @@ Es la prioridad absoluta del proyecto. Todo debe poder manejarse rápido y bien 
 
 ## Narración
 
-Las frases están en [`narracion/frases.json`](narracion/frases.json). Cada variante se convierte en un audio
-`frontend/public/narracion/<id>-<n>.mp3`, donde `<n>` es la posición de la variante en su lista, empezando por 1
-(por ejemplo `merlin-abre-ojos-2.mp3`). El botón «Narración» de la página de inicio compone el guion según la
-configuración elegida y reproduce, frase a frase, una variante al azar.
+Hay un archivo de frases por idioma: [`narracion/es-ES/frases.json`](narracion/es-ES/frases.json) (español de España,
+con «vosotros») y [`narracion/es-419/frases.json`](narracion/es-419/frases.json) (latinoamericano, con «ustedes»).
+Cada variante se convierte en un audio `frontend/public/narracion/<idioma>/<id>-<n>.mp3`, donde `<n>` es la
+posición de la variante en su lista, empezando por 1 (por ejemplo `es-419/merlin-abre-ojos-2.mp3`).
+
+El botón «Narración» de la página de inicio compone el guion según la configuración elegida y reproduce, frase a
+frase, una variante al azar en el idioma elegido, que se recuerda en el dispositivo.

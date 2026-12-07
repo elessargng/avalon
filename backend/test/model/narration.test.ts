@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { PHRASES_FILE } from '../../src/app.js';
+import { phrasesFile } from '../../src/app.js';
+import { InvalidNarrationLanguageError, NARRATION_LANGUAGES } from '../../src/model/narration/NarrationLanguage.js';
 import { NarrationService } from '../../src/model/narration/NarrationService.js';
 import { InvalidPhraseBookError, PhraseBook } from '../../src/model/narration/PhraseBook.js';
 
-const ALL_PHRASES = PhraseBook.fromFile(PHRASES_FILE);
-const narrations = new NarrationService(ALL_PHRASES);
-const phraseIds = (gameId: string, playerCount: number, specialRoles: string[] = []) =>
-  narrations.compose({ gameId, playerCount, specialRoles }).steps.map((step) => step.phraseId);
+const narrations = new NarrationService(
+  new Map(NARRATION_LANGUAGES.map((language) => [language, PhraseBook.fromFile(phrasesFile(language))])),
+);
+const phraseIds = (gameId: string, playerCount: number, specialRoles: string[] = [], language = 'es-ES') =>
+  narrations.compose({ gameId, playerCount, specialRoles }, language).steps.map((step) => step.phraseId);
 
 describe('Libro de frases', () => {
   const book = PhraseBook.parse({
@@ -40,7 +42,7 @@ describe('Libro de frases', () => {
     );
   });
 
-  it('narracion/frases.json tiene todas las frases de todos los guiones', () => {
+  it.each(NARRATION_LANGUAGES)('narracion/%s/frases.json tiene todas las frases de todos los guiones', (language) => {
     const configs: [string, number, string[]][] = [
       ['resistance', 5, []],
       ['avalon', 5, []],
@@ -55,7 +57,7 @@ describe('Libro de frases', () => {
     ];
     const used = new Set<string>();
     for (const [gameId, playerCount, roles] of configs) {
-      phraseIds(gameId, playerCount, roles).forEach((id) => used.add(id));
+      phraseIds(gameId, playerCount, roles, language).forEach((id) => used.add(id));
     }
     // Cada frase del archivo la usa algún guion: no sobra ni falta ninguna.
     expect(used.size).toBe(27);
@@ -118,8 +120,19 @@ describe('Guiones de la narración', () => {
     expect(ids).toContain('lider-pulgar-si-mal-o-alborotador');
   });
 
+  it('narra en el idioma elegido y rechaza los demás', () => {
+    const input = { gameId: 'resistance', playerCount: 5, specialRoles: [] };
+    const latino = narrations.compose(input, 'es-419');
+    expect(latino.language).toBe('es-419');
+    expect(latino.steps[1]?.variants[0]?.text).toBe('Espías, abran los ojos y mírense para reconocerse.');
+    expect(narrations.compose(input, 'es-ES').steps[1]?.variants[0]?.text).toBe(
+      'Espías, abrid los ojos y miraos para reconoceros.',
+    );
+    expect(() => narrations.compose(input, 'en')).toThrow(InvalidNarrationLanguageError);
+  });
+
   it('pausa más larga cuando alguien tiene que mirar', () => {
-    const steps = narrations.compose({ gameId: 'resistance', playerCount: 5, specialRoles: [] }).steps;
+    const steps = narrations.compose({ gameId: 'resistance', playerCount: 5, specialRoles: [] }, 'es-ES').steps;
     expect(steps.map((step) => step.pauseAfterMs)).toEqual([2000, 6000, 2000, 2000]);
   });
 });

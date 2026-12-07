@@ -14,6 +14,7 @@ const STATUS_BY_ERROR_CODE: Readonly<Record<string, number>> = {
   INVALID_GAME_SETUP: 422,
   INVALID_PLAYER_NAME: 422,
   INVALID_ACTION: 422,
+  INVALID_NARRATION_LANGUAGE: 422,
 };
 
 /** Traduce rutas desconocidas y errores en respuestas HTTP coherentes. */

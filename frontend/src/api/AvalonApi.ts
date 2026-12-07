@@ -10,7 +10,7 @@ export interface AvalonApi {
   listGames(): Promise<readonly GameInfo[]>;
   createRoom(input: CreateRoomInput): Promise<RoomInfo>;
   /** La narración de la fase de ojos cerrados para una configuración, sin crear sala. */
-  getNarration(input: CreateRoomInput): Promise<NarrationInfo>;
+  getNarration(input: CreateRoomInput, language: string): Promise<NarrationInfo>;
   joinRoom(roomId: string, name: string): Promise<JoinResult>;
   revealRole(roomId: string, token: string): Promise<RoleReveal>;
   /** Muestra tu lealtad a otro jugador, como al entregarle la carta de lealtad. */

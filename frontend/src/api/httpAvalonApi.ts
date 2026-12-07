@@ -36,8 +36,13 @@ export const httpAvalonApi: AvalonApi = {
     return request<RoomInfo>('/api/rooms', { method: 'POST', body: JSON.stringify(input) });
   },
 
-  getNarration({ gameId, playerCount, specialRoles }) {
-    const query = new URLSearchParams({ gameId, playerCount: String(playerCount), specialRoles: specialRoles.join(',') });
+  getNarration({ gameId, playerCount, specialRoles }, language) {
+    const query = new URLSearchParams({
+      gameId,
+      playerCount: String(playerCount),
+      specialRoles: specialRoles.join(','),
+      language,
+    });
     return request<NarrationInfo>(`/api/narration?${query}`);
   },
 
