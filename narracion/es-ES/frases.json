@@ -7,7 +7,7 @@
       "variantes": [
         "Todos extienden su puño y cierran sus ojos.",
         "Que todo el mundo ponga el puño cerrado delante y cierre los ojos.",
-        "Llega la noche y extendeis el puño hacia el centro de la mesa y cerráis los ojos.",
+        "Llega la noche y extendéis el puño hacia el centro de la mesa y cerráis los ojos.",
         { "texto": "Camelot duerme. Todo el mundo extiende su puño y cierra los ojos.", "juegos": ["avalon", "quest"] },
         { "texto": "Cae la noche a Avalon y todo el mundo cierra los ojos y se va a dormir.", "juegos": ["avalon"] },
         { "texto": "Se apagan las luces del cuartel. Todos extienden el puño y cierran sus ojos.", "juegos": ["resistance"] }
