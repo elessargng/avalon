@@ -1,35 +1,258 @@
 {
   "idioma": "es-ES",
   "frases": [
-    { "id": "todos-cerrad-ojos", "juegos": ["resistance", "avalon", "quest"], "texto": "Todos, cerrad los ojos y extended el puño delante de vosotros." },
-    { "id": "todos-abrid-ojos", "juegos": ["resistance", "avalon", "quest"], "texto": "Todos, abrid los ojos." },
+    {
+      "id": "todos-cerrad-ojos",
+      "juegos": ["resistance", "avalon", "quest"],
+      "variantes": [
+        "Todos extienden su puño y cierran sus ojos.",
+        "Que todo el mundo ponga el puño cerrado delante y cierre los ojos.",
+        "Llega la noche y extendeis el puño hacia el centro de la mesa y cerráis los ojos.",
+        { "texto": "Camelot duerme. Todo el mundo extiende su puño y cierra los ojos.", "juegos": ["avalon", "quest"] },
+        { "texto": "Cae la noche a Avalon y todo el mundo cierra los ojos y se va a dormir.", "juegos": ["avalon"] },
+        { "texto": "Se apagan las luces del cuartel. Todos extienden el puño y cierran sus ojos.", "juegos": ["resistance"] }
+      ]
+    },
+    {
+      "id": "todos-abrid-ojos",
+      "juegos": ["resistance", "avalon", "quest"],
+      "variantes": [
+        "Todos, abrid los ojos.",
+        "Ya podéis abrir los ojos todos.",
+        "Amanece. Abrid los ojos.",
+        { "texto": "Llega el día a Avalon.", "juegos": ["avalon"] },
+        { "texto": "Camelot despierta y abrís los ojos.", "juegos": ["avalon","quest"] }
+      ]
+    },
 
-    { "id": "espias-abrid-ojos", "juegos": ["resistance"], "texto": "Espías, abrid los ojos y miraos para reconoceros." },
-    { "id": "espias-cerrad-ojos", "juegos": ["resistance"], "texto": "Espías, cerrad los ojos." },
+    {
+      "id": "espias-abrid-ojos",
+      "juegos": ["resistance"],
+      "variantes": [
+        "Espías, abrid los ojos y miraos para reconoceros.",
+        "Que los espías abran los ojos y se reconozcan entre ellos.",
+        "Espías, abrid los ojos. Mirad bien quiénes son vuestros compañeros."
+      ]
+    },
+    {
+      "id": "espias-cerrad-ojos",
+      "juegos": ["resistance"],
+      "variantes": [
+        "Espías, cerrad los ojos.",
+        "Que los espías vuelvan a cerrar los ojos.",
+        "Espías, ya os conocéis. Cerrad los ojos."
+      ]
+    },
 
-    { "id": "esbirros-abrid-ojos", "juegos": ["avalon"], "texto": "Esbirros de Mordred, abrid los ojos y miraos para reconoceros." },
-    { "id": "esbirros-abrid-ojos-sin-oberon", "juegos": ["avalon"], "texto": "Esbirros de Mordred, excepto Oberón, abrid los ojos y miraos para reconoceros." },
-    { "id": "esbirros-cerrad-ojos", "juegos": ["avalon", "quest"], "texto": "Esbirros de Mordred, cerrad los ojos." },
-    { "id": "esbirros-pulgar-para-merlin", "juegos": ["avalon"], "texto": "Esbirros de Mordred, levantad el pulgar para que Merlín os conozca." },
-    { "id": "esbirros-pulgar-para-merlin-sin-mordred", "juegos": ["avalon"], "texto": "Esbirros de Mordred, excepto Mordred, levantad el pulgar para que Merlín os conozca." },
-    { "id": "merlin-abre-ojos", "juegos": ["avalon"], "texto": "Merlín, abre los ojos y mira quiénes son los esbirros de Mordred." },
-    { "id": "merlin-cierra-ojos", "juegos": ["avalon"], "texto": "Merlín, cierra los ojos." },
-    { "id": "esbirros-bajad-pulgar", "juegos": ["avalon"], "texto": "Esbirros de Mordred, bajad el pulgar y cerrad el puño." },
-    { "id": "merlin-morgana-pulgar-para-percival", "juegos": ["avalon"], "texto": "Merlín y Morgana, levantad el pulgar para que Percival os conozca." },
-    { "id": "merlin-pulgar-para-percival", "juegos": ["avalon"], "texto": "Merlín, levanta el pulgar para que Percival te conozca." },
-    { "id": "percival-abre-ojos-merlin-morgana", "juegos": ["avalon"], "texto": "Percival, abre los ojos y mira a Merlín y a Morgana." },
-    { "id": "percival-abre-ojos-merlin", "juegos": ["avalon"], "texto": "Percival, abre los ojos y mira a Merlín." },
-    { "id": "percival-cierra-ojos", "juegos": ["avalon"], "texto": "Percival, cierra los ojos." },
-    { "id": "merlin-morgana-bajad-pulgar", "juegos": ["avalon"], "texto": "Merlín y Morgana, bajad el pulgar y cerrad el puño." },
-    { "id": "merlin-baja-pulgar", "juegos": ["avalon"], "texto": "Merlín, baja el pulgar y cierra el puño." },
+    {
+      "id": "esbirros-abrid-ojos",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Esbirros de Mordred, abrid los ojos y miraos para reconoceros.",
+        "Que los esbirros de Mordred abran los ojos y se reconozcan entre ellos.",
+        "Esbirros de Mordred, abrid los ojos. Mirad quiénes son vuestros aliados.",
+        "Todos salvo las sucias ratas traidoras seguidoras de Mordred que en este momento abren los ojos, se miran y se reconocen."
+      ]
+    },
+    {
+      "id": "esbirros-abrid-ojos-sin-oberon",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Esbirros de Mordred, excepto Oberón, abrid los ojos y miraos para reconoceros.",
+        "Que los esbirros de Mordred, salvo Oberón, abran los ojos y se reconozcan entre ellos.",
+        "Esbirros de Mordred, abrid los ojos, todos menos Oberón. Mirad quiénes son vuestros aliados.",
+        "Todos salvo las sucias ratas traidoras seguidoras de Mordred que no son Oberón que en este momento abren los ojos, se miran y se reconocen."
+      ]
+    },
+    {
+      "id": "esbirros-cerrad-ojos",
+      "juegos": ["avalon", "quest"],
+      "variantes": [
+        "Esbirros de Mordred, cerrad los ojos.",
+        "Que los esbirros de Mordred vuelvan a cerrar los ojos.",
+        "Esbirros de Mordred, ya os conocéis. Cerrad los ojos."
+      ]
+    },
+    {
+      "id": "esbirros-pulgar-para-merlin",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Esbirros de Mordred, levantad el pulgar para que Merlín os conozca.",
+        "Que los esbirros de Mordred levanten el pulgar para que Merlín sepa quiénes son.",
+        "Esbirros de Mordred, sin abrir los ojos, levantad el pulgar. Merlín os va a ver."
+      ]
+    },
+    {
+      "id": "esbirros-pulgar-para-merlin-sin-mordred",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Esbirros de Mordred, excepto Mordred, levantad el pulgar para que Merlín os conozca.",
+        "Que los esbirros de Mordred, salvo el propio Mordred, levanten el pulgar para que Merlín sepa quiénes son.",
+        "Esbirros de Mordred, sin abrir los ojos, levantad el pulgar, todos menos Mordred. Merlín os va a ver."
+      ]
+    },
+    {
+      "id": "merlin-abre-ojos",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Merlín, abre los ojos y mira quiénes son los esbirros de Mordred.",
+        "Que Merlín abra los ojos y descubra a los esbirros de Mordred.",
+        "Merlín, abre los ojos. Los pulgares levantados son los esbirros de Mordred."
+      ]
+    },
+    {
+      "id": "merlin-cierra-ojos",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Merlín, cierra los ojos.",
+        "Que Merlín vuelva a cerrar los ojos.",
+        "Merlín, ya lo sabes. Cierra los ojos."
+      ]
+    },
+    {
+      "id": "esbirros-bajad-pulgar",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Esbirros de Mordred, bajad el pulgar y cerrad el puño.",
+        "Que los esbirros de Mordred bajen el pulgar y vuelvan a cerrar el puño.",
+        "Esbirros de Mordred, ya podéis bajar el pulgar. Puño cerrado."
+      ]
+    },
+    {
+      "id": "merlin-morgana-pulgar-para-percival",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Merlín y Morgana, levantad el pulgar para que Percival os conozca.",
+        "Que Merlín y Morgana levanten el pulgar para que Percival los vea.",
+        "Merlín y Morgana, sin abrir los ojos, levantad el pulgar. Percival os va a ver."
+      ]
+    },
+    {
+      "id": "merlin-pulgar-para-percival",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Merlín, levanta el pulgar para que Percival te conozca.",
+        "Que Merlín levante el pulgar para que Percival lo vea.",
+        "Merlín, sin abrir los ojos, levanta el pulgar. Percival te va a ver."
+      ]
+    },
+    {
+      "id": "percival-abre-ojos-merlin-morgana",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Percival, abre los ojos y mira a Merlín y a Morgana.",
+        "Que Percival abra los ojos. Uno de esos pulgares es Merlín y el otro, Morgana.",
+        "Percival, abre los ojos. Ahí tienes a Merlín y a Morgana, pero no sabrás quién es quién."
+      ]
+    },
+    {
+      "id": "percival-abre-ojos-merlin",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Percival, abre los ojos y mira a Merlín.",
+        "Que Percival abra los ojos. El pulgar levantado es Merlín.",
+        "Percival, abre los ojos. Ahí tienes a Merlín: protégelo."
+      ]
+    },
+    {
+      "id": "percival-cierra-ojos",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Percival, cierra los ojos.",
+        "Que Percival vuelva a cerrar los ojos.",
+        "Percival, ya lo sabes. Cierra los ojos."
+      ]
+    },
+    {
+      "id": "merlin-morgana-bajad-pulgar",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Merlín y Morgana, bajad el pulgar y cerrad el puño.",
+        "Que Merlín y Morgana bajen el pulgar y vuelvan a cerrar el puño.",
+        "Merlín y Morgana, ya podéis bajar el pulgar. Puño cerrado."
+      ]
+    },
+    {
+      "id": "merlin-baja-pulgar",
+      "juegos": ["avalon"],
+      "variantes": [
+        "Merlín, baja el pulgar y cierra el puño.",
+        "Que Merlín baje el pulgar y vuelva a cerrar el puño.",
+        "Merlín, ya puedes bajar el pulgar. Puño cerrado."
+      ]
+    },
 
-    { "id": "cazadora-pulgar", "juegos": ["quest"], "texto": "Cazadora Tuerta, levanta el pulgar para que los esbirros de Mordred puedan reconocerte." },
-    { "id": "esbirros-abrid-ojos-sin-cazadora", "juegos": ["quest"], "texto": "Esbirros de Mordred, excepto la Cazadora Tuerta, abrid los ojos y miraos para reconoceros." },
-    { "id": "cazadora-baja-pulgar", "juegos": ["quest"], "texto": "Cazadora Tuerta, baja el pulgar y vuelve a cerrar el puño." },
-    { "id": "lider-pulgar-si-mal", "juegos": ["quest"], "texto": "Líder, levanta el pulgar si eres del bando del mal." },
-    { "id": "lider-pulgar-si-mal-o-alborotador", "juegos": ["quest"], "texto": "Líder, levanta el pulgar si eres del bando del mal o si eres el Alborotador." },
-    { "id": "clerigo-abre-ojos", "juegos": ["quest"], "texto": "Clérigo, abre los ojos y mira la mano del líder." },
-    { "id": "clerigo-cierra-ojos", "juegos": ["quest"], "texto": "Clérigo, cierra los ojos." },
-    { "id": "lider-baja-pulgar", "juegos": ["quest"], "texto": "Líder, baja el pulgar y vuelve a cerrar el puño." }
+    {
+      "id": "cazadora-pulgar",
+      "juegos": ["quest"],
+      "variantes": [
+        "Cazadora Tuerta, levanta el pulgar para que los esbirros de Mordred puedan reconocerte.",
+        "Que la Cazadora Tuerta levante el pulgar para que los esbirros de Mordred sepan quién es.",
+        "Cazadora Tuerta, sin abrir los ojos, levanta el pulgar. Los esbirros de Mordred te van a ver."
+      ]
+    },
+    {
+      "id": "esbirros-abrid-ojos-sin-cazadora",
+      "juegos": ["quest"],
+      "variantes": [
+        "Esbirros de Mordred, excepto la Cazadora Tuerta, abrid los ojos y miraos para reconoceros.",
+        "Que los esbirros de Mordred, salvo la Cazadora Tuerta, abran los ojos y se reconozcan entre ellos.",
+        "Esbirros de Mordred, abrid los ojos, todos menos la Cazadora Tuerta. Mirad quiénes son vuestros aliados."
+      ]
+    },
+    {
+      "id": "cazadora-baja-pulgar",
+      "juegos": ["quest"],
+      "variantes": [
+        "Cazadora Tuerta, baja el pulgar y vuelve a cerrar el puño.",
+        "Que la Cazadora Tuerta baje el pulgar y vuelva a cerrar el puño.",
+        "Cazadora Tuerta, ya puedes bajar el pulgar. Puño cerrado."
+      ]
+    },
+    {
+      "id": "lider-pulgar-si-mal",
+      "juegos": ["quest"],
+      "variantes": [
+        "Líder, levanta el pulgar si eres del bando del mal.",
+        "Que el líder levante el pulgar si es del bando del mal.",
+        "Líder, sin abrir los ojos: si eres del bando del mal, levanta el pulgar."
+      ]
+    },
+    {
+      "id": "lider-pulgar-si-mal-o-alborotador",
+      "juegos": ["quest"],
+      "variantes": [
+        "Líder, levanta el pulgar si eres del bando del mal o si eres el Alborotador.",
+        "Que el líder levante el pulgar si es del bando del mal o si es el Alborotador.",
+        "Líder, sin abrir los ojos: si eres del bando del mal, o eres el Alborotador, levanta el pulgar."
+      ]
+    },
+    {
+      "id": "clerigo-abre-ojos",
+      "juegos": ["quest"],
+      "variantes": [
+        "Clérigo, abre los ojos y mira la mano del líder.",
+        "Que el Clérigo abra los ojos y mire la mano del líder.",
+        "Clérigo, abre los ojos. Fíjate en la mano del líder: un pulgar levantado significa el mal."
+      ]
+    },
+    {
+      "id": "clerigo-cierra-ojos",
+      "juegos": ["quest"],
+      "variantes": [
+        "Clérigo, cierra los ojos.",
+        "Que el Clérigo vuelva a cerrar los ojos.",
+        "Clérigo, ya lo sabes. Cierra los ojos."
+      ]
+    },
+    {
+      "id": "lider-baja-pulgar",
+      "juegos": ["quest"],
+      "variantes": [
+        "Líder, baja el pulgar y vuelve a cerrar el puño.",
+        "Que el líder baje el pulgar y vuelva a cerrar el puño.",
+        "Líder, ya puedes bajar el pulgar. Puño cerrado."
+      ]
+    }
   ]
 }
