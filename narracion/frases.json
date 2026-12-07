@@ -1,0 +1,35 @@
+{
+  "idioma": "es-ES",
+  "frases": [
+    { "id": "todos-cerrad-ojos", "juegos": ["resistance", "avalon", "quest"], "texto": "Todos, cerrad los ojos y extended el puño delante de vosotros." },
+    { "id": "todos-abrid-ojos", "juegos": ["resistance", "avalon", "quest"], "texto": "Todos, abrid los ojos." },
+
+    { "id": "espias-abrid-ojos", "juegos": ["resistance"], "texto": "Espías, abrid los ojos y miraos para reconoceros." },
+    { "id": "espias-cerrad-ojos", "juegos": ["resistance"], "texto": "Espías, cerrad los ojos." },
+
+    { "id": "esbirros-abrid-ojos", "juegos": ["avalon"], "texto": "Esbirros de Mordred, abrid los ojos y miraos para reconoceros." },
+    { "id": "esbirros-abrid-ojos-sin-oberon", "juegos": ["avalon"], "texto": "Esbirros de Mordred, excepto Oberón, abrid los ojos y miraos para reconoceros." },
+    { "id": "esbirros-cerrad-ojos", "juegos": ["avalon", "quest"], "texto": "Esbirros de Mordred, cerrad los ojos." },
+    { "id": "esbirros-pulgar-para-merlin", "juegos": ["avalon"], "texto": "Esbirros de Mordred, levantad el pulgar para que Merlín os conozca." },
+    { "id": "esbirros-pulgar-para-merlin-sin-mordred", "juegos": ["avalon"], "texto": "Esbirros de Mordred, excepto Mordred, levantad el pulgar para que Merlín os conozca." },
+    { "id": "merlin-abre-ojos", "juegos": ["avalon"], "texto": "Merlín, abre los ojos y mira quiénes son los esbirros de Mordred." },
+    { "id": "merlin-cierra-ojos", "juegos": ["avalon"], "texto": "Merlín, cierra los ojos." },
+    { "id": "esbirros-bajad-pulgar", "juegos": ["avalon"], "texto": "Esbirros de Mordred, bajad el pulgar y cerrad el puño." },
+    { "id": "merlin-morgana-pulgar-para-percival", "juegos": ["avalon"], "texto": "Merlín y Morgana, levantad el pulgar para que Percival os conozca." },
+    { "id": "merlin-pulgar-para-percival", "juegos": ["avalon"], "texto": "Merlín, levanta el pulgar para que Percival te conozca." },
+    { "id": "percival-abre-ojos-merlin-morgana", "juegos": ["avalon"], "texto": "Percival, abre los ojos y mira a Merlín y a Morgana." },
+    { "id": "percival-abre-ojos-merlin", "juegos": ["avalon"], "texto": "Percival, abre los ojos y mira a Merlín." },
+    { "id": "percival-cierra-ojos", "juegos": ["avalon"], "texto": "Percival, cierra los ojos." },
+    { "id": "merlin-morgana-bajad-pulgar", "juegos": ["avalon"], "texto": "Merlín y Morgana, bajad el pulgar y cerrad el puño." },
+    { "id": "merlin-baja-pulgar", "juegos": ["avalon"], "texto": "Merlín, baja el pulgar y cierra el puño." },
+
+    { "id": "cazadora-pulgar", "juegos": ["quest"], "texto": "Cazadora Tuerta, levanta el pulgar para que los esbirros de Mordred puedan reconocerte." },
+    { "id": "esbirros-abrid-ojos-sin-cazadora", "juegos": ["quest"], "texto": "Esbirros de Mordred, excepto la Cazadora Tuerta, abrid los ojos y miraos para reconoceros." },
+    { "id": "cazadora-baja-pulgar", "juegos": ["quest"], "texto": "Cazadora Tuerta, baja el pulgar y vuelve a cerrar el puño." },
+    { "id": "lider-pulgar-si-mal", "juegos": ["quest"], "texto": "Líder, levanta el pulgar si eres del bando del mal." },
+    { "id": "lider-pulgar-si-mal-o-alborotador", "juegos": ["quest"], "texto": "Líder, levanta el pulgar si eres del bando del mal o si eres el Alborotador." },
+    { "id": "clerigo-abre-ojos", "juegos": ["quest"], "texto": "Clérigo, abre los ojos y mira la mano del líder." },
+    { "id": "clerigo-cierra-ojos", "juegos": ["quest"], "texto": "Clérigo, cierra los ojos." },
+    { "id": "lider-baja-pulgar", "juegos": ["quest"], "texto": "Líder, baja el pulgar y vuelve a cerrar el puño." }
+  ]
+}
