@@ -1,0 +1,608 @@
+:root {
+  --bg: #0f1220;
+  --bg-raised: #181c30;
+  --bg-raised-2: #20253d;
+  --border: #2f3758;
+  --border-strong: #4a5580;
+  --text: #f2efe6;
+  --text-muted: #c3c0d6;
+  --gold: #e8c26a;
+  --gold-strong: #f5d58a;
+  --good: #8ab4ff;
+  --evil: #ff9b9b;
+  --danger: #ffb4b4;
+  --focus: #8fd3ff;
+  --radius: 1rem;
+  --radius-sm: 0.625rem;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(60rem 40rem at 50% -10%, rgb(232 194 106 / 0.14), transparent 70%),
+    var(--bg);
+}
+
+#root {
+  display: contents;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Estructura ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header,
+.site-footer {
+  padding: 1.25rem clamp(1rem, 5vw, 3rem);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--gold-strong);
+}
+
+.main {
+  flex: 1;
+  width: min(100% - 2rem, 44rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6vh, 4rem);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.site-footer {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.page-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--gold-strong);
+}
+
+.page-title:focus {
+  outline: none;
+}
+
+.lead {
+  margin: 0 0 2rem;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hint {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ---------- Paneles ---------- */
+
+.panel {
+  margin: 0;
+  padding: 1.5rem;
+  min-width: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent), var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1.25rem 2.5rem rgb(0 0 0 / 0.3);
+}
+
+.panel--highlight {
+  border-color: rgb(232 194 106 / 0.55);
+  box-shadow:
+    0 0 0 1px rgb(232 194 106 / 0.15),
+    0 1.25rem 2.5rem rgb(0 0 0 / 0.3);
+}
+
+.panel__title {
+  display: block;
+  float: left; /* Permite que la leyenda de un fieldset se comporte como un título normal. */
+  width: 100%;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.panel__title + * {
+  clear: both;
+}
+
+.panel__title:focus {
+  outline: none;
+}
+
+/* ---------- Opciones en tarjeta ---------- */
+
+.choices {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.85rem;
+  align-items: start;
+  align-content: start;
+  padding: 1rem 1.1rem;
+  background: var(--bg-raised-2);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.choice:hover {
+  border-color: var(--border-strong);
+}
+
+.choice:has(.choice__input:checked) {
+  border-color: var(--gold);
+  background: rgb(232 194 106 / 0.08);
+}
+
+.choice--good:has(.choice__input:checked) {
+  border-color: var(--good);
+  background: rgb(138 180 255 / 0.08);
+}
+
+.choice--evil:has(.choice__input:checked) {
+  border-color: var(--evil);
+  background: rgb(255 155 155 / 0.08);
+}
+
+.choice:has(.choice__input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.choice__input {
+  grid-row: span 2;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--gold);
+}
+
+.choice__input:focus-visible {
+  outline: none;
+}
+
+.choice--good .choice__input {
+  accent-color: var(--good);
+}
+
+.choice--evil .choice__input {
+  accent-color: var(--evil);
+}
+
+.choice__label {
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+/* Toda la tarjeta responde al clic. */
+.choice__label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.choice__description {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.role-group {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.role-group__title {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+/* ---------- Campos ---------- */
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.select,
+.text-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-raised-2);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.select {
+  max-width: 16rem;
+  margin-bottom: 0.75rem;
+}
+
+.text-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.form-error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  color: var(--danger);
+  background: rgb(255 120 120 / 0.1);
+  border: 1px solid rgb(255 155 155 / 0.45);
+  border-radius: var(--radius-sm);
+}
+
+.join-form__row,
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.join-form__row .text-input,
+.share__url {
+  flex: 1 1 14rem;
+  width: auto;
+}
+
+.join-form .form-error {
+  margin-top: 0.75rem;
+}
+
+.share__feedback {
+  margin: 0.75rem 0 0;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--gold);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.button:hover {
+  background: var(--gold-strong);
+  transform: translateY(-1px);
+}
+
+.button[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
+.button--secondary {
+  color: var(--gold);
+  background: transparent;
+  border-color: var(--gold);
+}
+
+.button--secondary:hover {
+  color: var(--bg);
+}
+
+.button--large {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- Resumen y datos ---------- */
+
+.summary__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__item {
+  padding-left: 0.9rem;
+  border-left: 4px solid;
+}
+
+.summary__item--good {
+  border-color: var(--good);
+}
+
+.summary__item--evil {
+  border-color: var(--evil);
+}
+
+.summary__warning {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+
+.facts__group {
+  display: contents;
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.players {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: jugador;
+}
+
+.players__item {
+  counter-increment: jugador;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--bg-raised-2);
+  border-radius: var(--radius-sm);
+}
+
+.players__item::before {
+  content: counter(jugador);
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--bg);
+  background: var(--gold);
+}
+
+.players__me {
+  color: var(--text-muted);
+}
+
+.players__leader {
+  margin-left: auto;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+}
+
+.role-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-list__item {
+  padding: 0.75rem 1rem;
+  background: var(--bg-raised-2);
+  border-left: 4px solid;
+  border-radius: var(--radius-sm);
+}
+
+.role-list__item--good {
+  border-color: var(--good);
+}
+
+.role-list__item--evil {
+  border-color: var(--evil);
+}
+
+.role-list__side {
+  color: var(--text-muted);
+}
+
+.role-list__description {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Carta de rol ---------- */
+
+.role-card {
+  border-width: 2px;
+}
+
+.role-card--good {
+  border-color: var(--good);
+}
+
+.role-card--evil {
+  border-color: var(--evil);
+}
+
+.role-card__detail {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.role-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1.15;
+  color: var(--gold-strong);
+}
+
+.role-card__side {
+  margin: 0.25rem 0 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+}
+
+.role-card--good .role-card__side {
+  color: var(--good);
+}
+
+.role-card--evil .role-card__side {
+  color: var(--evil);
+}
+
+.role-card__subtitle {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.known-players {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* ---------- Preferencias del sistema ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .button,
+  .choice {
+    border: 2px solid ButtonText;
+  }
+
+  .choice:has(.choice__input:checked) {
+    border-color: Highlight;
+  }
+}

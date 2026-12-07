@@ -1,0 +1,52 @@
+import type { RoleId } from './Role.js';
+import type { Side } from './Side.js';
+import type { Teams } from './Teams.js';
+
+export type GameId = 'resistance' | 'avalon' | 'quest';
+
+/** Grupo de personajes del que hay que elegir exactamente uno. */
+export interface RoleChoice {
+  readonly roles: readonly RoleId[];
+  readonly defaultRole: RoleId;
+}
+
+/** Cartas de personaje con las que se juega para un número concreto de jugadores. */
+export interface Lineup {
+  /** Cartas de cada bando que se barajan, incluidas las que se apartan. */
+  readonly cards: Teams;
+  /** Cartas del bien que se apartan boca abajo sin que nadie las vea. */
+  readonly setAsideGood: number;
+  /** Personajes que siempre están en juego. */
+  readonly fixedRoles: readonly RoleId[];
+  /** Personajes que el anfitrión puede añadir libremente. */
+  readonly optionalRoles: readonly RoleId[];
+  readonly defaultOptionalRoles: readonly RoleId[];
+  readonly choices: readonly RoleChoice[];
+}
+
+export interface SightContext {
+  readonly playerCount: number;
+  readonly targetIsFirstLeader: boolean;
+}
+
+/**
+ * Qué descubre un jugador sobre otro durante la fase de ojos cerrados:
+ * la pista que recibe, o null si no sabe nada de él.
+ */
+export type Sight = (viewer: RoleId, target: RoleId, context: SightContext) => string | null;
+
+export interface GameDefinition {
+  readonly id: GameId;
+  readonly name: string;
+  readonly summary: string;
+  readonly lineups: ReadonlyMap<number, Lineup>;
+  /** Rol con el que se completa cada bando tras colocar los personajes. */
+  readonly baseRoles: Readonly<Record<Side, RoleId>>;
+  /** Personaje → personaje que debe estar también en juego para que tenga sentido. */
+  readonly roleRequirements: ReadonlyMap<RoleId, RoleId>;
+  readonly sight: Sight;
+}
+
+export function playerCountsOf(game: GameDefinition): number[] {
+  return [...game.lineups.keys()].sort((a, b) => a - b);
+}
