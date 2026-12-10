@@ -63,7 +63,7 @@ describe('Página de nueva partida', () => {
     const choice = screen.getByRole('group', { name: 'Elige: Mozo o Alborotador' });
     expect(within(choice).getByRole('radio', { name: 'Mozo' })).toBeChecked();
     await user.click(within(choice).getByRole('radio', { name: 'Alborotador' }));
-    await user.click(screen.getByRole('button', { name: 'Crear partida' }));
+    await user.click(screen.getByRole('button', { name: 'Preparación de partida' }));
 
     expect(api.createRoom).toHaveBeenCalledWith({ gameId: 'quest', playerCount: 6, specialRoles: ['troublemaker'] });
   });
@@ -75,7 +75,7 @@ describe('Página de nueva partida', () => {
     renderApp('/', api);
 
     await user.click(await screen.findByRole('radio', { name: 'Avalon' }));
-    await user.click(screen.getByRole('button', { name: 'Crear partida' }));
+    await user.click(screen.getByRole('button', { name: 'Preparación de partida' }));
 
     expect(api.createRoom).toHaveBeenCalledWith({ gameId: 'avalon', playerCount: 5, specialRoles: ['merlin', 'assassin'] });
     act(() => watchers[0]?.onRoom(room));
@@ -91,7 +91,7 @@ describe('Página de nueva partida', () => {
     renderApp('/', fakeApi({ createRoom }).api);
 
     await user.click(await screen.findByRole('radio', { name: 'Avalon' }));
-    await user.click(screen.getByRole('button', { name: 'Crear partida' }));
+    await user.click(screen.getByRole('button', { name: 'Preparación de partida' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Percival necesita que Merlín también esté en juego.');
   });

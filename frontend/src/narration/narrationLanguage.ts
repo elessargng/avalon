@@ -1,7 +1,7 @@
 /** Variantes del español en que se narra. Deben coincidir con las carpetas de narracion/. */
 export const NARRATION_LANGUAGES = [
-  { id: 'es-ES', name: 'Español de España' },
-  { id: 'es-419', name: 'Español latinoamericano' },
+  { id: 'es-ES', name: 'Español' },
+  { id: 'es-419', name: 'Latino' },
 ] as const;
 
 const KEY = 'avalon:idioma-narracion';

@@ -230,7 +230,7 @@ export function GameSetupForm({ games }: { games: readonly GameInfo[] }) {
       )}
 
       <button type="submit" className="button button--large" aria-disabled={submitting}>
-        {submitting ? 'Creando partida…' : 'Crear partida'}
+        {submitting ? 'Preparando partida…' : 'Preparación de partida'}
       </button>
 
       <NarrationControl input={{ gameId: game.id, playerCount, specialRoles: chosen }} />

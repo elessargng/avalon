@@ -47,7 +47,8 @@ export function NarrationControl({ input }: NarrationControlProps) {
         Narración
       </h2>
       <p className="hint" id="narracion-ayuda">
-        Reproduce en este dispositivo la fase de ojos cerrados para la configuración elegida. No hace falta crear sala.
+        Reproduce en este dispositivo la fase de ojos cerrados para la configuración elegida. No hace falta preparar
+        la partida.
       </p>
       {active ? (
         <>
@@ -60,35 +61,34 @@ export function NarrationControl({ input }: NarrationControlProps) {
           </button>
         </>
       ) : (
-        <>
-          <fieldset className="fieldset">
-            <legend className="field-label">Idioma de la narración</legend>
-            <div className="option-list">
-              {NARRATION_LANGUAGES.map((option) => (
-                <label key={option.id} className="option">
-                  <input
-                    type="radio"
-                    className="option__input"
-                    name="idioma-narracion"
-                    value={option.id}
-                    checked={language === option.id}
-                    onChange={() => chooseLanguage(option.id)}
-                  />
-                  {option.name}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+        <div className="narration__controls">
           <button
             ref={startButton}
             type="button"
-            className="button button--large button--secondary"
+            className="button button--secondary narration__start"
             aria-describedby="narracion-ayuda"
             onClick={() => start(input, language)}
           >
-            Narración
+            Narrar introducción
           </button>
-        </>
+          <div className="narration__language">
+            <label className="field-label" htmlFor="idioma-narracion">
+              Idioma
+            </label>
+            <select
+              id="idioma-narracion"
+              className="select"
+              value={language}
+              onChange={(event) => chooseLanguage(event.target.value)}
+            >
+              {NARRATION_LANGUAGES.map((option) => (
+                <option key={option.id} value={option.id}>
+                  {option.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
       )}
       {state.status === 'error' && (
         <p className="form-error form-error--spaced" role="alert">

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { NarrationInfo } from '../src/api/types';
@@ -25,9 +25,9 @@ describe('Narración', () => {
     const user = userEvent.setup();
     const { api, narrator } = openHome();
 
-    const start = await screen.findByRole('button', { name: 'Narración' });
+    const start = await screen.findByRole('button', { name: 'Narrar introducción' });
     expect(start).toHaveAccessibleDescription(
-      'Reproduce en este dispositivo la fase de ojos cerrados para la configuración elegida. No hace falta crear sala.',
+      'Reproduce en este dispositivo la fase de ojos cerrados para la configuración elegida. No hace falta preparar la partida.',
     );
     await user.click(start);
 
@@ -39,7 +39,7 @@ describe('Narración', () => {
       'es-ES/todos-abrid-ojos-2',
     ]);
     expect(narrator.wait).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('button', { name: 'Narración' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Narrar introducción' })).toHaveFocus();
     expect(api.createRoom).not.toHaveBeenCalled();
   });
 
@@ -47,10 +47,10 @@ describe('Narración', () => {
     const user = userEvent.setup();
     const { api } = openHome();
 
-    const languages = await screen.findByRole('group', { name: 'Idioma de la narración' });
-    expect(within(languages).getByRole('radio', { name: 'Español de España' })).toBeChecked();
-    await user.click(within(languages).getByRole('radio', { name: 'Español latinoamericano' }));
-    await user.click(screen.getByRole('button', { name: 'Narración' }));
+    const language = await screen.findByRole('combobox', { name: 'Idioma' });
+    expect(language).toHaveDisplayValue('Español');
+    await user.selectOptions(language, 'Latino');
+    await user.click(screen.getByRole('button', { name: 'Narrar introducción' }));
 
     expect(api.getNarration).toHaveBeenCalledWith(expect.anything(), 'es-419');
     expect(localStorage.getItem('avalon:idioma-narracion')).toBe('es-419');
@@ -61,7 +61,7 @@ describe('Narración', () => {
     const play = vi.fn((_file: string, signal: AbortSignal) => new Promise<void>((_, reject) => signal.addEventListener('abort', () => reject(signal.reason))));
     const { container } = openHome(fakeNarrator({ play }));
 
-    await user.click(await screen.findByRole('button', { name: 'Narración' }));
+    await user.click(await screen.findByRole('button', { name: 'Narrar introducción' }));
     expect(await screen.findByText('Frase 1 de 2')).toBeInTheDocument();
     expect(screen.getByText('Todos, cerrad los ojos.')).toBeInTheDocument();
     const stop = screen.getByRole('button', { name: 'Detener narración' });
@@ -70,7 +70,7 @@ describe('Narración', () => {
 
     await user.click(stop);
     expect(play.mock.calls[0]?.[1].aborted).toBe(true);
-    await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Narración' })).toHaveFocus());
+    await vi.waitFor(() => expect(screen.getByRole('button', { name: 'Narrar introducción' })).toHaveFocus());
     expect(screen.queryByText('Frase 1 de 2')).not.toBeInTheDocument();
   });
 
@@ -78,11 +78,11 @@ describe('Narración', () => {
     const user = userEvent.setup();
     openHome(fakeNarrator({ play: vi.fn(async () => Promise.reject(new Error('404'))) }));
 
-    await user.click(await screen.findByRole('button', { name: 'Narración' }));
+    await user.click(await screen.findByRole('button', { name: 'Narrar introducción' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'No se pudo reproducir el audio /narracion/es-ES/todos-cerrad-ojos-1.mp3. Comprueba que los audios de la narración están generados.',
     );
-    expect(screen.getByRole('button', { name: 'Narración' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Narrar introducción' })).toHaveFocus();
   });
 });
