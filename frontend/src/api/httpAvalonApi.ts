@@ -1,6 +1,9 @@
 import { ApiError, type AvalonApi } from './AvalonApi';
 import type { GameInfo, JoinResult, NarrationInfo, RoleReveal, RoomInfo } from './types';
 
+/** La API cuelga de la misma ruta base que la web («/» en desarrollo, «/avalon/» en hedwig.es). */
+const API = `${import.meta.env.BASE_URL}api`;
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response;
   try {
@@ -16,7 +19,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return body as T;
 }
 
-const roomPath = (roomId: string) => `/api/rooms/${encodeURIComponent(roomId)}`;
+const roomPath = (roomId: string) => `${API}/rooms/${encodeURIComponent(roomId)}`;
 
 /** Acción de un jugador en su sala: la autoriza su token. */
 function act(roomId: string, path: string, token: string, body: object = {}): Promise<RoomInfo> {
@@ -29,11 +32,11 @@ function act(roomId: string, path: string, token: string, body: object = {}): Pr
 
 export const httpAvalonApi: AvalonApi = {
   async listGames() {
-    return (await request<{ games: GameInfo[] }>('/api/games')).games;
+    return (await request<{ games: GameInfo[] }>(`${API}/games`)).games;
   },
 
   createRoom(input) {
-    return request<RoomInfo>('/api/rooms', { method: 'POST', body: JSON.stringify(input) });
+    return request<RoomInfo>(`${API}/rooms`, { method: 'POST', body: JSON.stringify(input) });
   },
 
   getNarration({ gameId, playerCount, specialRoles }, language) {
@@ -43,7 +46,7 @@ export const httpAvalonApi: AvalonApi = {
       specialRoles: specialRoles.join(','),
       language,
     });
-    return request<NarrationInfo>(`/api/narration?${query}`);
+    return request<NarrationInfo>(`${API}/narration?${query}`);
   },
 
   joinRoom(roomId, name) {

@@ -5,7 +5,7 @@ export function ShareLink({ roomId, gameName }: { roomId: string; gameName: stri
   const announce = useAnnounce();
   const input = useRef<HTMLInputElement>(null);
   const [copied, setCopied] = useState(false);
-  const url = `${window.location.origin}/sala/${roomId}`;
+  const url = `${window.location.origin}${import.meta.env.BASE_URL}sala/${roomId}`;
   const canShare = typeof navigator.share === 'function';
 
   async function copy() {

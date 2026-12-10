@@ -13,7 +13,7 @@ if (!root) throw new Error('No se encontró el elemento #root');
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ServicesProvider services={{ api: httpAvalonApi, seats: sessionSeatStorage, narrator: htmlNarrationPlayer() }}>
         <App />
       </ServicesProvider>

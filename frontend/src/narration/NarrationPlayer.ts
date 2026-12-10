@@ -9,7 +9,7 @@ export interface NarrationPlayer {
 }
 
 /** Los audios generados con la herramienta narrador, servidos desde public/narracion. */
-export const audioUrl = (file: string) => `/narracion/${file}.mp3`;
+export const audioUrl = (file: string) => `${import.meta.env.BASE_URL}narracion/${file}.mp3`;
 
 // Medio segundo de silencio: basta para que el navegador dé por autorizado el reproductor.
 const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';

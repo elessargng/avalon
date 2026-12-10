@@ -1,0 +1,8 @@
+# En hedwig.es: /srv/hedwig/juegos/avalon/docker-compose.yml. El código, en ./codigo; la web compilada, en ./web.
+services:
+  avalon:
+    build: ./codigo
+    image: avalon:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3101:3000"
