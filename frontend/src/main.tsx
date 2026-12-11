@@ -6,6 +6,9 @@ import { App } from './App';
 import { htmlNarrationPlayer } from './narration/NarrationPlayer';
 import { sessionSeatStorage } from './services/SeatStorage';
 import { ServicesProvider } from './services/ServicesContext';
+import '@fontsource/cinzel/500.css';
+import '@fontsource/cinzel/700.css';
+import '@fontsource-variable/eb-garamond';
 import './styles.css';
 
 const root = document.getElementById('root');

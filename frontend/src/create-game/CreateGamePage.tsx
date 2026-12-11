@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { PageHeading } from '../a11y/PageHeading';
 import type { GameInfo } from '../api/types';
 import { useServices } from '../services/ServicesContext';
+import { Ornament } from '../ui/Ornament';
 import { GameSetupForm } from './GameSetupForm';
 
 type CatalogState =
@@ -30,6 +31,7 @@ export function CreateGamePage() {
       <p className="lead">
         Elige el juego y cuántos vais a jugar. Después compartirás el enlace de la sala con el resto de jugadores.
       </p>
+      <Ornament />
       {catalog.status === 'loading' && <p role="status">Cargando juegos…</p>}
       {catalog.status === 'error' && (
         <p className="form-error" role="alert">

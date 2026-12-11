@@ -22,6 +22,9 @@ function openRoom(seats = memorySeats(), overrides = {}) {
   return { ...fake, ...view, push };
 }
 
+/** Lo que no llega al lector: la carta decorativa, además de lo que ignora Testing Library. */
+const SOLO_VISUAL = 'script, style, [aria-hidden="true"] *';
+
 describe('Sala virtual', () => {
   it('pide el nombre y, al pulsar Listo, ocupa la plaza', async () => {
     const user = userEvent.setup();
@@ -95,15 +98,43 @@ describe('Sala virtual', () => {
     expect(
       await screen.findByText('Todos están listos. Se han repartido los roles. Primer líder: Carlos.'),
     ).toBeInTheDocument();
-    expect(within(screen.getByRole('region', { name: /Jugadores listos/ })).getByText('Carlos').closest('li')).toHaveTextContent(
-      'Carlos, primer líder',
-    );
+    expect(
+      within(screen.getByRole('region', { name: /Jugadores listos/ }))
+        .getByText('Carlos')
+        .closest('li'),
+    ).toHaveTextContent('Carlos, primer líder');
     expect(revealRole).toHaveBeenCalledWith('sala-1', 'secreto');
 
     await user.click(toggle);
     const role = screen.getByRole('region', { name: 'Tu rol secreto' });
-    expect(within(role).getByText('Merlín')).toBeVisible();
+    // La carta que gira es decorativa: el lector solo encuentra el rol en el detalle de texto.
+    expect(within(role).getByText('Merlín', { ignore: SOLO_VISUAL })).toBeVisible();
+    expect(within(role).getByText('Merlín', { selector: '[aria-hidden="true"] *' })).toBeInTheDocument();
     expect(within(role).getByRole('list')).toHaveTextContent('Dani: Del bando del malEva: Del bando del mal');
+  });
+
+  it('ofrece la narración de esta partida, en audio y en texto', async () => {
+    const getNarration = vi.fn(async () => ({
+      game: { id: 'avalon', name: 'Avalon' },
+      language: 'es-ES',
+      steps: [
+        { phraseId: 'todos-cerrad-ojos', variants: [{ file: 'a', text: 'Todos, cerrad los ojos.' }], pauseAfterMs: 0 },
+      ],
+    }));
+    const { push } = openRoom(memorySeats(), { getNarration });
+    push(avalonRoom());
+
+    const narration = await screen.findByRole('region', { name: 'Narración' });
+    expect(within(narration).getByRole('button', { name: 'Narrar introducción' })).toHaveAccessibleDescription(
+      'Reproduce en este dispositivo la fase de ojos cerrados de esta partida. Basta con un dispositivo en la mesa.',
+    );
+    // Solo los personajes elegidos al prepararla: ni los leales ni los esbirros genéricos.
+    expect(getNarration).toHaveBeenCalledWith(
+      { gameId: 'avalon', playerCount: 5, specialRoles: ['merlin', 'assassin'] },
+      'es-ES',
+    );
+    const text = within(narration).getByRole('region', { name: 'Texto de la narración' });
+    expect(await within(text).findByRole('listitem')).toHaveTextContent('Todos, cerrad los ojos.');
   });
 
   it('informa si la sala no existe', async () => {
@@ -123,7 +154,7 @@ describe('Sala virtual', () => {
 
     push(avalonRoom({ status: 'roles-assigned', players: players('Ana', 'Bea', 'Carlos', 'Dani', 'Eva') }));
     await user.click(screen.getByRole('button', { name: 'Ver mi rol' }));
-    await screen.findByText('Merlín');
+    await screen.findByText('Merlín', { ignore: SOLO_VISUAL });
     await expectNoAxeViolations(container);
   });
 });

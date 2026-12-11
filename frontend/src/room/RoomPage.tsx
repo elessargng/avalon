@@ -12,6 +12,7 @@ import { LastChancePanel } from './last-chance/LastChancePanel';
 import { LoyaltyPanel } from './LoyaltyPanel';
 import { RoleCard } from './RoleCard';
 import { describeRoomChange } from './roomAnnouncements';
+import { RoomNarration } from './RoomNarration';
 import { RoomSetupSummary } from './RoomSetupSummary';
 import { ShareLink } from './ShareLink';
 import { useRoleReveal } from './useRoleReveal';
@@ -118,6 +119,7 @@ function RoomContent({ room, seat, rolesJustAssigned, justJoined, onJoined, onRo
       {waiting && <ShareLink roomId={room.id} gameName={room.game.name} />}
       <PlayerList room={room} myPlayerId={mySeat?.playerId ?? null} />
       <RoomSetupSummary room={room} />
+      <RoomNarration room={room} />
     </div>
   );
 }

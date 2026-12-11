@@ -19,7 +19,11 @@ export function fakeApi(overrides: Partial<AvalonApi> = {}) {
   const api: AvalonApi = {
     listGames: vi.fn(async () => GAMES),
     createRoom: vi.fn(),
-    getNarration: vi.fn(),
+    getNarration: vi.fn(async () => ({
+      game: { id: 'resistance', name: 'La Resistencia' },
+      language: 'es-ES',
+      steps: [],
+    })),
     joinRoom: vi.fn(),
     revealRole: vi.fn(),
     showLoyalty: vi.fn(),

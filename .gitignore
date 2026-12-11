@@ -6,3 +6,6 @@ coverage/
 .env.*
 !.env.example
 .DS_Store
+
+# Los originales de las ilustraciones (pesados): en el repo van las versiones webp de frontend/public/ilustraciones.
+frontend/arte/

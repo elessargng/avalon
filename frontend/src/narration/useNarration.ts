@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { userMessage } from '../api/AvalonApi';
-import type { CreateRoomInput, NarrationStepInfo } from '../api/types';
+import type { CreateRoomInput, NarrationInfo, NarrationStepInfo } from '../api/types';
 import { useServices } from '../services/ServicesContext';
 import { audioUrl } from './NarrationPlayer';
 
@@ -11,9 +11,31 @@ export type NarrationState =
   | { readonly status: 'finished' }
   | { readonly status: 'error'; readonly message: string };
 
+/** Una frase ya decidida: la variante que se lee y se escucha. */
+export interface NarrationLine {
+  readonly file: string;
+  readonly text: string;
+  readonly pauseAfterMs: number;
+}
+
+/** La narración de una configuración, con una variante elegida por frase. */
+export interface NarrationScript {
+  readonly language: string;
+  readonly lines: readonly NarrationLine[];
+}
+
 /** Una variante al azar, para que la narración no suene siempre igual. */
 function pickVariant(step: NarrationStepInfo) {
   return step.variants[Math.floor(Math.random() * step.variants.length)] ?? step.variants[0];
+}
+
+/** Elige la variante de cada frase una sola vez: el texto que se lee es el que luego suena. */
+export function scriptFrom(narration: NarrationInfo): NarrationScript {
+  const lines = narration.steps.flatMap((step) => {
+    const variant = pickVariant(step);
+    return variant ? [{ file: variant.file, text: variant.text, pauseAfterMs: step.pauseAfterMs }] : [];
+  });
+  return { language: narration.language, lines };
 }
 
 /** Pide la narración de la configuración y la reproduce frase a frase, con sus pausas. */
@@ -30,28 +52,30 @@ export function useNarration() {
 
   useEffect(() => () => running.current?.abort(), []);
 
-  /** Debe llamarse desde el clic del usuario, para que el móvil permita el audio. */
-  function start(input: CreateRoomInput, language: string) {
+  /**
+   * Debe llamarse desde el clic del usuario, para que el móvil permita el audio.
+   * Si ya se tiene el texto de la narración, suena ese mismo; si no, se pide.
+   */
+  function start(input: CreateRoomInput, language: string, script?: NarrationScript) {
     narrator.unlock();
     running.current?.abort();
     const controller = new AbortController();
     running.current = controller;
     setState({ status: 'loading' });
-    void play(input, language, controller.signal);
+    void play(input, language, controller.signal, script);
   }
 
-  async function play(input: CreateRoomInput, language: string, signal: AbortSignal) {
+  async function play(input: CreateRoomInput, language: string, signal: AbortSignal, ready?: NarrationScript) {
     let current = '';
     try {
-      const narration = await api.getNarration(input, language);
-      const { steps } = narration;
-      for (const [index, step] of steps.entries()) {
-        const variant = pickVariant(step);
-        if (!variant || signal.aborted) return;
-        current = `${narration.language}/${variant.file}`;
-        setState({ status: 'playing', step: index + 1, total: steps.length, text: variant.text });
+      const script = ready ?? scriptFrom(await api.getNarration(input, language));
+      const { lines } = script;
+      for (const [index, line] of lines.entries()) {
+        if (signal.aborted) return;
+        current = `${script.language}/${line.file}`;
+        setState({ status: 'playing', step: index + 1, total: lines.length, text: line.text });
         await narrator.play(current, signal);
-        if (index < steps.length - 1) await narrator.wait(step.pauseAfterMs, signal);
+        if (index < lines.length - 1) await narrator.wait(line.pauseAfterMs, signal);
       }
       setState({ status: 'finished' });
     } catch (failure) {

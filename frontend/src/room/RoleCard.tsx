@@ -1,7 +1,10 @@
 import { useRef, useState } from 'react';
 import { useFocusOnMount } from '../a11y/useFocusOnMount';
 import { SIDE_NAMES } from '../game/roleText';
+import { RolePortrait } from '../ui/RolePortrait';
 import type { RevealState } from './useRoleReveal';
+
+const CARD_BACK = `${import.meta.env.BASE_URL}ilustraciones/carta-reverso`;
 
 interface RoleCardProps {
   readonly state: RevealState;
@@ -14,7 +17,9 @@ export function RoleCard({ state, focusOnMount }: RoleCardProps) {
   const [open, setOpen] = useState(false);
   useFocusOnMount(toggle, focusOnMount);
 
-  const side = state.status === 'ready' ? state.reveal.role.side : null;
+  const role = state.status === 'ready' ? state.reveal.role : null;
+  // El color del bando solo se ve con la carta abierta: cerrada no debe delatar nada.
+  const side = open && role ? role.side : null;
 
   return (
     <section className={side ? `panel role-card role-card--${side}` : 'panel role-card'} aria-labelledby="rol-titulo">
@@ -22,6 +27,30 @@ export function RoleCard({ state, focusOnMount }: RoleCardProps) {
         Tu rol secreto
       </h2>
       <p className="hint">Mantenlo en secreto. Ocúltalo cuando termines de consultarlo.</p>
+      {/* La carta que se da la vuelta es solo para la vista: el lector lee el detalle en texto. */}
+      <div className={open ? 'role-flip role-flip--abierta' : 'role-flip'} aria-hidden="true">
+        <div className="role-flip__carta">
+          <img
+            className="role-flip__cara role-flip__reverso"
+            src={`${CARD_BACK}-400.webp`}
+            srcSet={`${CARD_BACK}-400.webp 400w, ${CARD_BACK}-800.webp 800w`}
+            sizes="14rem"
+            width={400}
+            height={533}
+            alt=""
+            decoding="async"
+          />
+          <div className="role-flip__cara role-flip__anverso">
+            {open && role && (
+              <>
+                <RolePortrait roleId={role.id} side={role.side} className="role-flip__retrato" />
+                <p className="role-flip__nombre">{role.name}</p>
+                <p className={`role-flip__bando role-flip__bando--${role.side}`}>{SIDE_NAMES[role.side]}</p>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
       <button
         ref={toggle}
         type="button"
@@ -37,9 +66,11 @@ export function RoleCard({ state, focusOnMount }: RoleCardProps) {
         {state.status === 'error' && <p className="form-error">{state.message}</p>}
         {state.status === 'ready' && (
           <>
-            <p className="role-card__name">{state.reveal.role.name}</p>
-            <p className="role-card__side">{SIDE_NAMES[state.reveal.role.side]}</p>
-            <p>{state.reveal.role.description}</p>
+            <div className="role-card__head visually-hidden">
+              <p className="role-card__name">{state.reveal.role.name}</p>
+              <p className="role-card__side">{SIDE_NAMES[state.reveal.role.side]}</p>
+            </div>
+            <p className="role-card__description">{state.reveal.role.description}</p>
             <h3 className="role-card__subtitle">Lo que sabes</h3>
             {state.reveal.knownPlayers.length === 0 ? (
               <p>No conoces la identidad de nadie.</p>
